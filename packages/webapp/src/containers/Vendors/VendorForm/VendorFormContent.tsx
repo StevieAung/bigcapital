@@ -1,10 +1,12 @@
 import { Tab, Tabs } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import { useState } from 'react';
+import intl from 'react-intl-universal';
 import { VendorFloatingActions } from './VendorFloatingActions';
 import { VendorFormSections } from './VendorFormFields';
 import { Card, Group } from '@/components';
 
+/** Renders vendor form content using the active interface language. */
 export function VendorFormContent({
   onCancel: _onCancel,
 }: {
@@ -42,11 +44,17 @@ export function VendorFormContent({
           `}
           vertical
         >
-          <Tab id={'primary'} title={'Basic'} />
-          <Tab id={'financial'} title={'Financial'} />
-          <Tab id={'billingAddress'} title={'Billing address'} />
-          <Tab id={'shippingAddress'} title={'Shipping address'} />
-          <Tab id={'notes'} title={'Notes'} />
+          <Tab id={'primary'} title={intl.get('basic')} />
+          <Tab id={'financial'} title={intl.get('financial')} />
+          <Tab
+            id={'billingAddress'}
+            title={intl.get('common.billing_address')}
+          />
+          <Tab
+            id={'shippingAddress'}
+            title={intl.get('common.shipping_address')}
+          />
+          <Tab id={'notes'} title={intl.get('notes')} />
         </Tabs>
         <VendorFormSections />
       </Group>

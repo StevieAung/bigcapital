@@ -3,6 +3,7 @@ import {
   PaymentReceivedPaperTemplateProps,
 } from '@bigcapital/pdf-templates';
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import {
   ElementCustomize,
   ElementCustomizeContent,
@@ -50,6 +51,7 @@ export function PaymentReceivedCustomizeContent() {
   );
 }
 
+/** Renders payment received customize form content using the active interface language. */
 function PaymentReceivedCustomizeFormContent() {
   const isTemplateNameFilled = useIsTemplateNamedFilled();
 
@@ -61,13 +63,13 @@ function PaymentReceivedCustomizeFormContent() {
         </Box>
       </ElementCustomize.PaperTemplate>
 
-      <ElementCustomize.FieldsTab id={'general'} label={'General'}>
+      <ElementCustomize.FieldsTab id={'general'} label={intl.get('general')}>
         <PaymentReceivedCustomizeGeneralField />
       </ElementCustomize.FieldsTab>
 
       <ElementCustomize.FieldsTab
         id={'content'}
-        label={'Content'}
+        label={intl.get('common.content')}
         tabProps={{ disabled: !isTemplateNameFilled }}
       >
         <PaymentReceivedCustomizeContentFields />

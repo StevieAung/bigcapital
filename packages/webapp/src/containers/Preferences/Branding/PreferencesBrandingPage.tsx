@@ -1,5 +1,6 @@
 import * as FF from 'fp-ts/function';
 import { useEffect } from 'react';
+import intl from 'react-intl-universal';
 import { PreferencesBrandingBoot } from './PreferencesBrandingBoot';
 import { PreferencesBrandingForm } from './PreferencesBrandingForm';
 import {
@@ -15,11 +16,12 @@ type PreferencesBrandingPageRootProps = Pick<
   'changePreferencesPageTitle'
 >;
 
+/** Renders organization branding settings with a translated page title. */
 function PreferencesBrandingPageRoot({
   changePreferencesPageTitle,
 }: PreferencesBrandingPageRootProps) {
   useEffect(() => {
-    changePreferencesPageTitle('Branding');
+    changePreferencesPageTitle(intl.get('common.branding'));
   }, [changePreferencesPageTitle]);
 
   return (

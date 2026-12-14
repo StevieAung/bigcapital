@@ -1,5 +1,6 @@
 import { useFormikContext } from 'formik';
 import React from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import {
   usePaymentMadeExcessAmount,
@@ -16,6 +17,7 @@ import {
 } from '@/components';
 import { NS } from '@/constants/classes';
 
+/** Renders payment made form footer right using the active interface language. */
 export function PaymentMadeFormFooterRight() {
   const { formattedSubtotal, formattedTotal } = usePaymentMadeTotals();
   const excessAmount = usePaymentMadeExcessAmount();
@@ -36,7 +38,7 @@ export function PaymentMadeFormFooterRight() {
         textStyle={TotalLineTextStyle.Bold}
       />
       <TotalLine
-        title={'Excess Amount'}
+        title={intl.get('common.excess_amount')}
         value={
           <FormatNumber
             value={excessAmount}

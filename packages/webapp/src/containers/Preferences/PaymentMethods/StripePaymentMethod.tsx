@@ -10,6 +10,7 @@ import {
   Tooltip,
 } from '@blueprintjs/core';
 import React from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { STRIPE_PRICING_LINK } from './constants';
 import { usePaymentMethodsBoot } from './PreferencesPaymentMethodsBoot';
@@ -25,6 +26,7 @@ import { useIsDarkMode } from '@/hooks/useDarkMode';
 import { MoreIcon } from '@/icons/More';
 import { StripeLogo } from '@/icons/StripeLogo';
 
+/** Renders stripe payment method using the active interface language. */
 export function StripePaymentMethod() {
   const { openDialog } = useDialogActions();
   const { openDrawer } = useDrawerActions();
@@ -70,20 +72,24 @@ export function StripePaymentMethod() {
           <Group spacing={10}>
             {isStripeEnabled && (
               <Tag minimal intent={Intent.SUCCESS}>
-                Active
+                {intl.get('active')}
               </Tag>
             )}
             {!isPaymentEnabled && isAccountCreated && (
-              <Tooltip content="The account cannot accept payments because verification may be incomplete, there may be legal or compliance issues, or required documents haven't been submitted or verified.">
+              <Tooltip
+                content={intl.get('preferences.stripe_payments_disabled_hint')}
+              >
                 <Tag minimal intent={Intent.DANGER}>
-                  Payment Not Enabled
+                  {intl.get('common.payment_not_enabled')}
                 </Tag>
               </Tooltip>
             )}
             {!isPayoutEnabled && isAccountCreated && (
-              <Tooltip content="The account cannot receive payouts due to incomplete or invalid bank details, pending identity verification, or compliance restrictions.">
+              <Tooltip
+                content={intl.get('preferences.stripe_payouts_disabled_hint')}
+              >
                 <Tag minimal intent={Intent.DANGER}>
-                  Payout Not Enabled
+                  {intl.get('common.payout_not_enabled')}
                 </Tag>
               </Tooltip>
             )}
@@ -92,12 +98,12 @@ export function StripePaymentMethod() {
         <Group spacing={10}>
           {isAccountCreated && (
             <Button small onClick={handleEditBtnClick}>
-              Edit
+              {intl.get('edit')}
             </Button>
           )}
           {!isAccountCreated && (
             <Button intent={Intent.PRIMARY} small onClick={handleSetUpBtnClick}>
-              Set it Up
+              {intl.get('common.set_it_up')}
             </Button>
           )}
           {isAccountCreated && (
@@ -106,7 +112,7 @@ export function StripePaymentMethod() {
                 <Menu>
                   <MenuItem
                     intent={Intent.DANGER}
-                    text={'Delete Connection'}
+                    text={intl.get('common.delete_connection')}
                     onClick={handleDeleteConnectionClick}
                   />
                 </Menu>
@@ -122,23 +128,20 @@ export function StripePaymentMethod() {
         className={Classes.TEXT_MUTED}
         style={{ fontSize: 13 }}
       >
-        Stripe is a secure online payment platform that lets you easily accept
-        both one-time and recurring payments. It simplifies managing
-        transactions and streamlines reconciliation. Setup is quick, helping you
-        get paid faster and more efficiently.
+        {intl.get('preferences.stripe_description')}
       </PaymentDescription>
 
       <PaymentFooter>
         <Stack spacing={10}>
           <Text>
             <a target="_blank" rel="noreferrer" href={STRIPE_PRICING_LINK}>
-              View Stripe's Transaction Fees
+              {intl.get('preferences.stripe_transaction_fees')}
             </a>
           </Text>
 
           {!isStripeServerConfigured && (
             <Text style={{ color: '#CD4246' }}>
-              Stripe payment is not configured from the server.{' '}
+              {intl.get('preferences.stripe_not_configured')}{' '}
             </Text>
           )}
         </Stack>

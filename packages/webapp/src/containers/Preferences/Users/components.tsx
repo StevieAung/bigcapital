@@ -78,7 +78,7 @@ export function ActionsMenu({
 
       <If condition={!original.inviteAcceptedAt}>
         <MenuItem
-          text={'Resend invitation'}
+          text={intl.get('common.resend_invitation')}
           onClick={safeCallback(onResendInvitation, original)}
           icon={<Icon icon="send" iconSize={16} />}
         />
@@ -136,6 +136,7 @@ function FullNameAccessor(user: UserRow) {
   return user.inviteAcceptedAt ? user.fullName : user.email;
 }
 
+/** Provides users list columns in the active interface language. */
 export const useUsersListColumns = () => {
   return React.useMemo(
     () => [

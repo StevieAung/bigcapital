@@ -47,10 +47,7 @@ function ChangingFullAmountAlertInner({
       onCancel={handleCancel}
       onConfirm={handleConfirm}
     >
-      <p>
-        Changing full amount will change all credit and payment were applied, Is
-        this okay?
-      </p>
+      <p>{intl.get('payment_made.change_full_amount_confirmation')}</p>
     </Alert>
   );
 }

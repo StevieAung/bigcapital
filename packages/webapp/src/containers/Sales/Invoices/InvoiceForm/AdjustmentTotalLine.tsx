@@ -1,6 +1,7 @@
 import { css } from '@emotion/css';
 import { x } from '@xstyled/emotion';
 import clsx from 'classnames';
+import intl from 'react-intl-universal';
 import type { CSSProperties } from 'react';
 import { FFormGroup, FInputGroup, TotalLinePrimitive } from '@/components';
 import { NS } from '@/constants/classes';
@@ -27,6 +28,7 @@ interface AdjustmentTotalLineProps {
   adjustmentAmount: string | number;
 }
 
+/** Renders adjustment total line using the active interface language. */
 export function AdjustmentTotalLine({
   adjustmentAmount,
 }: AdjustmentTotalLineProps) {
@@ -45,7 +47,7 @@ export function AdjustmentTotalLine({
           alignItems={'center'}
           justifyContent={'space-between'}
         >
-          <x.span>Adjustment</x.span>
+          <x.span>{intl.get('adjustment')}</x.span>
           <FFormGroup
             name={'adjustment'}
             label={''}

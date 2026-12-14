@@ -1,6 +1,5 @@
 // @ts-nocheck
 import * as FF from 'fp-ts/function';
-import { find } from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import intl from 'react-intl-universal';
@@ -10,11 +9,11 @@ import { useWatchImmediate } from '../hooks';
 import { AppIntlProvider } from './AppIntlProvider';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { useSplashLoading } from '@/hooks/state';
-
-const SUPPORTED_LOCALES = [
-  { name: 'English', value: 'en' },
-  { name: 'العربية', value: 'ar' },
-];
+import {
+  getMessageLocale,
+  getMomentLocale,
+  SUPPORTED_LOCALES,
+} from '@/lang/config';
 
 /**
  * Retrieve the current local.
@@ -25,7 +24,7 @@ function getCurrentLocal() {
     cookieLocaleKey: 'locale',
     localStorageLocaleKey: 'lang',
   });
-  if (!find(SUPPORTED_LOCALES, { value: currentLocale })) {
+  if (!SUPPORTED_LOCALES.includes(currentLocale)) {
     currentLocale = 'en';
   }
   return currentLocale;
@@ -60,20 +59,17 @@ async function loadMomentLocale(currentLocale) {
 }
 
 /**
- * Modifies the html document direction to RTl if it was rtl-language.
+ * Sets the document language and direction for every supported locale.
  */
 function useDocumentDirectionModifier(locale, isRTL) {
-  React.useEffect(() => {
-    if (isRTL) {
-      const htmlDocument = document.querySelector('html');
-      htmlDocument.setAttribute('dir', 'rtl');
-      htmlDocument.setAttribute('lang', locale);
-    }
-  }, [isRTL, locale]);
-}
-
-function transformMomentLocale(currentLocale) {
-  return currentLocale === 'ar' ? 'ar-ly' : currentLocale;
+  React.useEffect(
+    /** Applies the active locale to the document, including left-to-right languages. */
+    () => {
+      document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', locale);
+    },
+    [isRTL, locale],
+  );
 }
 
 /**
@@ -85,23 +81,39 @@ function useAppLoadLocales(currentLocale) {
   const [startLoading, stopLoading] = useSplashLoading();
   const [isLoading, setIsLoading] = React.useState(true);
 
-  React.useEffect(() => {
-    // Lodas the locales data file.
-    loadLocales(currentLocale)
-      .then((results) => {
-        return intl.init({
-          currentLocale,
-          locales: {
-            [currentLocale]: results,
+  React.useEffect(
+    /** Loads the active catalog together with the English fallback. */
+    () => {
+      Promise.all([loadLocales(currentLocale), loadLocales('en')])
+        .then(
+          /** Initializes messages with an English fallback for untranslated keys. */
+          ([results, english]) => {
+            // ICU formats interpolated counts using this locale's numbering system.
+            const messageLocale = getMessageLocale(currentLocale);
+            return intl.init({
+              currentLocale: messageLocale,
+              fallbackLocale: 'en',
+              locales: {
+                en: english,
+                [messageLocale]: results,
+              },
+            });
           },
-        });
-      })
-      .then(() => loadMomentLocale(currentLocale))
-      .then(() => {
-        moment.locale(transformMomentLocale(currentLocale));
-        setIsLoading(false);
-      });
-  }, [currentLocale, stopLoading]);
+        )
+        .then(
+          /** Loads any date locale required by the selected language. */
+          () => loadMomentLocale(currentLocale),
+        )
+        .then(
+          /** Finishes initialization after date formatting is configured. */
+          () => {
+            moment.locale(getMomentLocale(currentLocale));
+            setIsLoading(false);
+          },
+        );
+    },
+    [currentLocale, stopLoading],
+  );
 
   // Watches the value to start/stop splash screen.
   useWatchImmediate(

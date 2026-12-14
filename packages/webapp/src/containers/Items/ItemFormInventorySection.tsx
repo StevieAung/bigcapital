@@ -16,13 +16,16 @@ import {
 import { Features } from '@/constants';
 import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 
+/** Renders item form inventory section using the active interface language. */
 export function ItemFormInventorySection() {
   const { accounts } = useItemFormContext();
   const { values, setFieldValue } = useFormikContext<ItemFormValues>();
 
   return (
     <Box data-section-id="inventory">
-      <ItemFormSectionTitle>Inventory details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>
+        {intl.get('common.inventory_details')}
+      </ItemFormSectionTitle>
 
       {/*------------- Inventory Account ------------- */}
       <FFormGroup

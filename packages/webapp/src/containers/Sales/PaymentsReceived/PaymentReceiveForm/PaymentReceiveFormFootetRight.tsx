@@ -1,4 +1,5 @@
 import React from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import {
   usePaymentReceiveTotals,
@@ -14,6 +15,7 @@ import {
 } from '@/components';
 import { NS } from '@/constants/classes';
 
+/** Renders payment receive form footet right using the active interface language. */
 export function PaymentReceiveFormFootetRight() {
   const { formattedSubtotal, formattedTotal } = usePaymentReceiveTotals();
   const exceededAmount = usePaymentReceivedTotalExceededAmount();
@@ -31,7 +33,7 @@ export function PaymentReceiveFormFootetRight() {
         textStyle={TotalLineTextStyle.Bold}
       />
       <TotalLine
-        title={'Exceeded Amount'}
+        title={intl.get('common.exceeded_amount')}
         value={<FormatNumber value={exceededAmount} noZero={false} />}
         textStyle={TotalLineTextStyle.Regular}
       />

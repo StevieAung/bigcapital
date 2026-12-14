@@ -285,6 +285,7 @@ export const entriesFieldShouldUpdate = (
 };
 
 // Transform response error to fields.
+/** Maps API failures to translated field errors and notifications. */
 export const handleErrors = (
   errors: BillErrorResponse[],
   { setErrors }: { setErrors: (errors: FormikErrors<BillFormValues>) => void },
@@ -301,7 +302,7 @@ export const handleErrors = (
   ) {
     AppToaster.show({
       intent: Intent.DANGER,
-      message: 'ENTRIES_ALLOCATED_COST_COULD_NOT_DELETED',
+      message: intl.get('transaction.allocated_cost_entries_cannot_be_deleted'),
     });
   }
   if (

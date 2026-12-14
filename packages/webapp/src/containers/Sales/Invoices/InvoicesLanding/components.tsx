@@ -45,6 +45,7 @@ interface DeleteError {
   type: string;
 }
 
+/** Returns the translated status of an invoice. */
 function getInvoiceStatus(invoice: InvoiceTableRow) {
   if (invoice.isDelivered) {
     if (invoice.isFullyPaid)
@@ -80,6 +81,7 @@ export function InvoiceStatus({ invoice }: { invoice: InvoiceTableRow }) {
   );
 }
 
+/** Displays translated notifications when deletion fails. */
 export const handleDeleteErrors = (errors: DeleteError[]) => {
   if (
     errors.find(
@@ -116,11 +118,12 @@ export const handleDeleteErrors = (errors: DeleteError[]) => {
   if (errors.find((e) => e.type === 'CANNOT_DELETE_TRANSACTION_MATCHED')) {
     AppToaster.show({
       intent: Intent.DANGER,
-      message: 'Cannot delete a transaction matched with a bank transaction.',
+      message: intl.get('transaction.cannot_delete_bank_match'),
     });
   }
 };
 
+/** Renders actions menu using the active interface language. */
 export function ActionsMenu({
   payload: {
     onEdit,
@@ -173,7 +176,7 @@ export function ActionsMenu({
       <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={intl.get('credit_note.action.send_mail')}
           onClick={safeCallback(onSendMail, original)}
         />
       </Can>
@@ -199,6 +202,7 @@ export function ActionsMenu({
 
 const column = createColumnHelper<BP_TableFeatures, InvoiceTableRow>();
 
+/** Provides invoices table columns in the active interface language. */
 export function useInvoicesTableColumns() {
   return React.useMemo(
     () =>

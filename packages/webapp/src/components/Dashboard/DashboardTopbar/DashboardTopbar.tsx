@@ -12,6 +12,7 @@ import {
   Popover,
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
@@ -170,21 +171,21 @@ function DashboardTopbar({
               content={
                 <Menu>
                   <MenuItem
-                    text={'Documents'}
+                    text={intl.get('common.documents')}
                     onClick={() => window.open(DOCS_BIGCAPITAL_LINK)}
                     labelElement={<Icon icon={'share'} iconSize={16} />}
                   />
                   <MenuItem
-                    text={'Community support'}
+                    text={intl.get('common.community_support')}
                     onClick={() => window.open(COMMUNITY_BIGCAPITAL_LINK)}
                     labelElement={<Icon icon={'share'} iconSize={16} />}
                   />
                   <MenuItem
-                    text={'Keyboard shortcuts'}
+                    text={intl.get('common.keyboard_shortcuts')}
                     onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}
                   />
                   <MenuDivider />
-                  <MenuItem text={'Share feedback'} />
+                  <MenuItem text={intl.get('common.share_feedback')} />
                 </Menu>
               }
             >

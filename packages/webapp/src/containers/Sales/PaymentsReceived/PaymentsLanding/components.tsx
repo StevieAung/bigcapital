@@ -37,6 +37,7 @@ interface ActionsMenuProps {
   payload: PaymentReceiveActionsPayload;
 }
 
+/** Renders actions menu using the active interface language. */
 export function ActionsMenu({
   row: { original: paymentReceive },
   payload: { onEdit, onDelete, onViewDetails, onSendMail },
@@ -51,7 +52,7 @@ export function ActionsMenu({
       <Can I={PaymentReceiveAction.Edit} a={AbilitySubject.PaymentReceive}>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={intl.get('credit_note.action.send_mail')}
           onClick={safeCallback(onSendMail, paymentReceive)}
         />
         <MenuDivider />
@@ -93,6 +94,7 @@ export function ActionsCell(props: ActionsCellProps) {
 
 const column = createColumnHelper<BP_TableFeatures, PaymentReceiveTableRow>();
 
+/** Provides payment receives columns in the active interface language. */
 export function usePaymentReceivesColumns() {
   return React.useMemo(
     () =>

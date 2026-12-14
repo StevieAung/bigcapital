@@ -1,6 +1,7 @@
 import { Intent, Alert } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
 import type { WithAlertStoreConnectProps } from '@/containers/Alert/withAlertStoreConnect';
 import { AppToaster, FormattedMessage as T } from '@/components';
@@ -39,11 +40,12 @@ function DeleteStripeAccountAlert({
     closeAlert(name);
   };
   // Handle confirm bill open.
+  /** Deletes the Stripe connection and displays translated feedback. */
   const handleConfirmBillOpen = () => {
     deletePaymentMethod({ paymentMethodId: Number(paymentMethodId) })
       .then(() => {
         AppToaster.show({
-          message: 'The Stripe payment account has been deleted.',
+          message: intl.get('preferences.stripe_connection_deleted'),
           intent: Intent.SUCCESS,
         });
         closeAlert(name);
@@ -51,7 +53,7 @@ function DeleteStripeAccountAlert({
       .catch(() => {
         closeAlert(name);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: intl.get('something_wentwrong'),
           // Preserved latent bug: original code uses SUCCESS for an error toast.
           intent: Intent.SUCCESS,
         });
@@ -63,14 +65,14 @@ function DeleteStripeAccountAlert({
       // @ts-expect-error — BlueprintJS types cancelButtonText as string but
       // rendering a FormattedMessage element works at runtime.
       cancelButtonText={<T id={'cancel'} />}
-      confirmButtonText={'Delete Account'}
+      confirmButtonText={intl.get('delete_account')}
       intent={Intent.DANGER}
       isOpen={isOpen}
       onCancel={handleCancelOpenBill}
       onConfirm={handleConfirmBillOpen}
       loading={isPending}
     >
-      <p>Are you sure want to delete your Stripe account connection?</p>
+      <p>{intl.get('preferences.stripe_delete_confirmation')}</p>
     </Alert>
   );
 }

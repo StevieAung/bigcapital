@@ -19,13 +19,16 @@ import {
 } from '@/components';
 import { useAutofocus } from '@/hooks';
 
+/** Renders customer form basic section using the active interface language. */
 export function CustomerFormBasicSection() {
   const firstNameFieldRef = useAutofocus<HTMLInputElement>();
   const { syncDisplayName, createFieldOnChange } = useDisplayNameSynchronizer();
 
   return (
     <Box data-section-id="primary">
-      <CustomerFormSectionTitle>Customer details</CustomerFormSectionTitle>
+      <CustomerFormSectionTitle>
+        {intl.get('common.customer_details')}
+      </CustomerFormSectionTitle>
 
       {/**-----------Customer type. -----------*/}
       <CustomerTypeRadioField />
@@ -62,8 +65,8 @@ export function CustomerFormBasicSection() {
 
       <FFormGroup
         name={'code'}
-        label={'Customer Code'}
-        helperText="Add a unique account number to identify, reference and search for the contact."
+        label={intl.get('common.customer_code')}
+        helperText={intl.get('contact.account_number_hint')}
         inline
       >
         <FInputGroup name={'code'} data-testId={'customer-code-input'} fill />
@@ -83,7 +86,7 @@ export function CustomerFormBasicSection() {
       <FFormGroup
         name={'displayName'}
         label={intl.get('display_name')}
-        helperText="This is the name that appears on invoices and emails."
+        helperText={intl.get('contact.display_name_hint')}
         inline
       >
         <DisplayNameList

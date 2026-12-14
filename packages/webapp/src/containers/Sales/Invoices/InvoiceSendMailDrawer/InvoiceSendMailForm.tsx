@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import { Form, Formik, FormikHelpers } from 'formik';
+import intl from 'react-intl-universal';
 import { InvoiceSendMailFormValues } from './_types';
 import { useInvoiceSendMailBoot } from './InvoiceSendMailContentBoot';
 import { InvoiceSendMailFormSchema } from './InvoiceSendMailForm.schema';
@@ -24,6 +25,7 @@ interface InvoiceSendMailFormProps {
   children: React.ReactNode;
 }
 
+/** Renders invoice send mail form using the active interface language. */
 export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
   const { mutateAsync: sendInvoiceMail } = useSendSaleInvoiceMail();
   const { invoiceId, invoiceMailState } = useInvoiceSendMailBoot();
@@ -35,6 +37,7 @@ export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
     ...initialValues,
     ...transformToForm(invoiceMailState, initialValues),
   };
+  /** Submits the form and displays translated success or failure feedback. */
   const handleSubmit = (
     values: InvoiceSendMailFormValues,
     { setSubmitting }: FormikHelpers<InvoiceSendMailFormValues>,
@@ -43,7 +46,7 @@ export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
     sendInvoiceMail({ id: invoiceId, values: { ...values } })
       .then(() => {
         AppToaster.show({
-          message: 'The invoice mail has been sent to the customer.',
+          message: intl.get('invoice.mail_sent'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -52,7 +55,7 @@ export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
       .catch((error) => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong!',
+          message: intl.get('something_went_wrong'),
           intent: Intent.SUCCESS,
         });
       });

@@ -110,38 +110,42 @@ export function PreferencesGeneralForm({
       {/* ---------- Address ---------- */}
       <FFormGroup
         name={'address'}
-        label={'Organization Address'}
+        label={intl.get('common.organization_address')}
         inline
         fastField
       >
         <Stack>
           <FInputGroup
             name={'address.address1'}
-            placeholder={'Address 1'}
+            placeholder={intl.get('common.address_1')}
             fastField
           />
           <FInputGroup
             name={'address.address2'}
-            placeholder={'Address 2'}
+            placeholder={intl.get('warehouse.dialog.label.warehouse_address_2')}
             fastField
           />
           <Group spacing={15}>
-            <FInputGroup name={'address.city'} placeholder={'City'} fastField />
+            <FInputGroup
+              name={'address.city'}
+              placeholder={intl.get('warehouse.dialog.label.city')}
+              fastField
+            />
             <FInputGroup
               name={'address.postalCode'}
-              placeholder={'ZIP Code'}
+              placeholder={intl.get('common.zip_code')}
               fastField
             />
           </Group>
           <Group spacing={15}>
             <FInputGroup
               name={'address.stateProvince'}
-              placeholder={'State or Province'}
+              placeholder={intl.get('common.state_or_province')}
               fastField
             />
             <FInputGroup
               name={'address.phone'}
-              placeholder={'Phone number'}
+              placeholder={intl.get('phone_number_')}
               fastField
             />
           </Group>
@@ -198,6 +202,7 @@ export function PreferencesGeneralForm({
 
       {/* ---------- Language ---------- */}
       <FormGroup
+        data-testId="organization-language"
         label={intl.get('language')}
         labelInfo={<FieldRequiredHint />}
         inline={true}
@@ -265,6 +270,7 @@ const CardFooterActions = styled.div`
   }
 `;
 
+/** Renders timezone field using the active interface language. */
 function TimezoneField() {
   const { values, setFieldValue, touched, errors } =
     useFormikContext<GeneralFormValues>();

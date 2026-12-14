@@ -1,8 +1,10 @@
 import { Menu, Popover, MenuItem, Classes } from '@blueprintjs/core';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useDashboardBreadcrumbs } from './useDashboardBreadcrumbs';
 
+/** Renders dashboard breadcrumbs using the active interface language. */
 function DashboardBreadcrumbs() {
   const history = useHistory();
   const breadcrumbs = useDashboardBreadcrumbs();
@@ -25,7 +27,7 @@ function DashboardBreadcrumbs() {
     >
       <button
         type="button"
-        aria-label="Breadcrumbs"
+        aria-label={intl.get('common.breadcrumbs')}
         className={Classes.BREADCRUMBS_COLLAPSED}
       />
     </Popover>

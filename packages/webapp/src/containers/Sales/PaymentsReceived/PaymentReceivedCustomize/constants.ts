@@ -1,3 +1,4 @@
+import intl from 'react-intl-universal';
 export const initialValues = {
   templateName: '',
 
@@ -34,40 +35,45 @@ export const initialValues = {
   totalLabel: 'Total',
 };
 
-export const fieldsGroups = [
+/** Returns editor labels in the active interface language without changing document defaults. */
+export const getFieldsGroups = () => [
   {
-    label: 'Header',
+    label: intl.get('common.header'),
     fields: [
       {
         labelKey: 'paymentReceivedNumberLabel',
         enableKey: 'showPaymentReceivedNumber',
-        label: 'Payment No.',
+        label: intl.get('payment_no'),
       },
       {
         labelKey: 'paymentReceivedDateLabel',
         enableKey: 'showPaymentReceivedDate',
-        label: 'Payment Date',
+        label: intl.get('payment_date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: intl.get('common.bill_to'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: intl.get('common.billed_from'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: intl.get('common.totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: intl.get('recurring_journal.details.subtotal'),
       },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      {
+        labelKey: 'totalLabel',
+        enableKey: 'showTotal',
+        label: intl.get('budget.form.total'),
+      },
     ],
   },
 ];

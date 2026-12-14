@@ -112,7 +112,11 @@ function ItemFormBodyInner() {
           </FFormGroup>
 
           {/*------------- Sell Tax Rate ------------- */}
-          <FFormGroup name={'sellTaxRateId'} label={'Tax Rate'} inline={true}>
+          <FFormGroup
+            name={'sellTaxRateId'}
+            label={intl.get('common.tax_rate')}
+            inline={true}
+          >
             <TaxRatesSelect
               name={'sellTaxRateId'}
               items={taxRates}
@@ -205,7 +209,7 @@ function ItemFormBodyInner() {
           {/*------------- Purchase Tax Rate ------------- */}
           <FFormGroup
             name={'purchaseTaxRateId'}
-            label={'Tax Rate'}
+            label={intl.get('common.tax_rate')}
             inline={true}
           >
             <TaxRatesSelect

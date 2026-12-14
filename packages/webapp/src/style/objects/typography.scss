@@ -1,35 +1,65 @@
-
-
-body{
+body {
   color: #1f3255;
 
-  [lang='ar'] &{
+  [lang='ar'] & {
     font-size: 15px;
   }
 }
 
-.#{$ns}-heading{
+// Keep Latin text on the existing face and use the bundled face for Myanmar.
+html[lang='my'] body {
+  font-family: 'Noto Sans', 'Noto Sans Myanmar', sans-serif;
+  line-height: 1.65;
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  .#{$ns}-button,
+  .#{$ns}-menu-item,
+  .#{$ns}-label,
+  .#{$ns}-form-helper-text,
+  .#{$ns}-form-content {
+    line-height: 1.65;
+  }
+
+  .preferences-sidebar__head h2 {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .preferences-sidebar .#{$ns}-menu-item .#{$ns}-fill {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+}
+
+.#{$ns}-heading {
   font-weight: 600;
 }
 
-.divider{
+.divider {
   border-top: 1px solid #e8e8e8;
   height: 1px;
 }
 
-.paragraph{
+.paragraph {
   line-height: 1.5;
   font-size: 14px;
 }
 
-ul.list{
+ul.list {
   margin-bottom: 10px;
   padding-left: 25px;
 
-  li{
+  li {
     margin-bottom: 10px;
 
-    &::marker{
+    &::marker {
       color: #666;
     }
   }

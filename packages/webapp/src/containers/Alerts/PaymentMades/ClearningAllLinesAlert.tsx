@@ -3,7 +3,6 @@ import * as FF from 'fp-ts/function';
 import React from 'react';
 import intl from 'react-intl-universal';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
-import { FormattedMessage as T } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 
@@ -47,10 +46,7 @@ function ClearAllLinesAlert({
       onConfirm={handleConfirm}
       loading={false}
     >
-      <p>
-        Clearing the table lines will delete all credits and payments were
-        applied. Is this okay?
-      </p>
+      <p>{intl.get('payment_made.clear_entries_confirmation')}</p>
     </Alert>
   );
 }

@@ -75,7 +75,9 @@ export const transformErrors = (
     setErrors(
       AppToaster.show({
         intent: Intent.DANGER,
-        message: 'ENTRIES_ALLOCATED_COST_COULD_NOT_DELETED',
+        message: intl.get(
+          'transaction.allocated_cost_entries_cannot_be_deleted',
+        ),
       }),
     );
   }

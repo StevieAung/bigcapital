@@ -1,4 +1,5 @@
 import { Classes } from '@blueprintjs/core';
+import intl from 'react-intl-universal';
 import { SendMailViewHeader } from '../../Estimates/SendMailViewDrawer/SendMailViewHeader';
 import { SendMailViewLayout } from '../../Estimates/SendMailViewDrawer/SendMailViewLayout';
 import { InvoiceSendMailBoot } from './InvoiceSendMailContentBoot';
@@ -7,13 +8,18 @@ import { InvoiceSendMailForm } from './InvoiceSendMailForm';
 import { InvoiceSendMailPreview } from './InvoiceSendMailPreview';
 import { Stack } from '@/components';
 
+/** Renders invoice send mail content using the active interface language. */
 export function InvoiceSendMailContent() {
   return (
     <Stack className={Classes.DRAWER_BODY}>
       <InvoiceSendMailBoot>
         <InvoiceSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Invoice Mail'} />}
+            header={
+              <SendMailViewHeader
+                label={intl.get('common.send_invoice_mail')}
+              />
+            }
             fields={<InvoiceSendMailFields />}
             preview={<InvoiceSendMailPreview />}
           />

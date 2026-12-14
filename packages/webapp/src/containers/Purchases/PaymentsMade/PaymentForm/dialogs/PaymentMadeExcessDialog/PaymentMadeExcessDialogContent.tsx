@@ -2,6 +2,7 @@ import { Button, Classes, Intent } from '@blueprintjs/core';
 import { Form, Formik, type FormikHelpers, useFormikContext } from 'formik';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import * as Yup from 'yup';
 import { usePaymentMadeFormContext } from '../../PaymentMadeFormProvider';
 import { usePaymentMadeExcessAmount } from '../../utils';
@@ -74,6 +75,7 @@ type ExcessPaymentDialogContentFormProps = {
   excessAmount: React.ReactNode;
 };
 
+/** Renders excess payment dialog content form using the active interface language. */
 function ExcessPaymentDialogContentForm({
   onClose,
   excessAmount,
@@ -88,8 +90,8 @@ function ExcessPaymentDialogContentForm({
     <>
       <div className={Classes.DIALOG_BODY}>
         <p style={{ marginBottom: 20 }}>
-          Would you like to record the excess amount of{' '}
-          <strong>{excessAmount}</strong> as credit payment from the vendor.
+          {intl.get('payment_made.confirm_excess_credit')}{' '}
+          <strong>{excessAmount}</strong>
         </p>
       </div>
 
@@ -101,9 +103,9 @@ function ExcessPaymentDialogContentForm({
             disabled={isSubmitting}
             onClick={() => submitForm()}
           >
-            Save Payment as Credit
+            {intl.get('common.save_payment_as_credit')}
           </Button>
-          <Button onClick={handleCloseBtn}>Cancel</Button>
+          <Button onClick={handleCloseBtn}>{intl.get('cancel')}</Button>
         </div>
       </div>
     </>

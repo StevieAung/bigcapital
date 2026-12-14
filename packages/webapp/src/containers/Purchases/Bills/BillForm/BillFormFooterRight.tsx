@@ -1,4 +1,5 @@
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import {
   useBillAdjustmentAmountFormatted,
@@ -22,6 +23,7 @@ import { DiscountTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/Disco
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
 
+/** Renders bill form footer right using the active interface language. */
 export function BillFormFooterRight() {
   const {
     values: { inclusiveExclusiveTax, currencyCode },
@@ -76,12 +78,12 @@ export function BillFormFooterRight() {
         textStyle={TotalLineTextStyle.Bold}
       />
       <TotalLine
-        title={'Paid Amount'}
+        title={intl.get('common.paid_amount')}
         value={paidAmountFormatted}
         borderStyle={TotalLineBorderStyle.None}
       />
       <TotalLine
-        title={'Due Amount'}
+        title={intl.get('due_amount')}
         value={dueAmountFormatted}
         textStyle={TotalLineTextStyle.Bold}
       />

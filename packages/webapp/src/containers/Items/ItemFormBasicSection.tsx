@@ -16,6 +16,7 @@ import {
   Box,
 } from '@/components';
 
+/** Renders item form basic section using the active interface language. */
 export function ItemFormBasicSection() {
   const { isNewMode, item, itemsCategories } = useItemFormContext();
   const nameFieldRef = useRef<HTMLInputElement | null>(null);
@@ -51,7 +52,9 @@ export function ItemFormBasicSection() {
 
   return (
     <Box data-section-id="primary">
-      <ItemFormSectionTitle>Basic details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>
+        {intl.get('common.basic_details')}
+      </ItemFormSectionTitle>
 
       {/*----------- Item type ----------*/}
       <FFormGroup

@@ -1,5 +1,6 @@
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
 
@@ -24,7 +25,7 @@ function ExcessPaymentDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Excess Payment'}
+      title={intl.get('common.excess_payment')}
       isOpen={isOpen}
       canEscapeJeyClose={true}
       autoFocus={true}

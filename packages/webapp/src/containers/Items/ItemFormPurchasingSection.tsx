@@ -28,6 +28,7 @@ import { ACCOUNT_PARENT_TYPE } from '@/constants/accountTypes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { useFeatureCan } from '@/hooks/state';
 
+/** Renders item form purchasing section using the active interface language. */
 export function ItemFormPurchasingSection() {
   const { accounts, taxRates } = useItemFormContext();
   const { values } = useFormikContext<ItemFormValues>();
@@ -38,7 +39,9 @@ export function ItemFormPurchasingSection() {
 
   return (
     <Box data-section-id="purchasing">
-      <ItemFormSectionTitle>Purchasing details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>
+        {intl.get('common.purchasing_details')}
+      </ItemFormSectionTitle>
 
       {/*------------- Purchasable checkbox ------------- */}
       <FFormGroup
@@ -98,7 +101,11 @@ export function ItemFormPurchasingSection() {
 
       {/*------------- Purchase Tax Rate ------------- */}
       {isSalesTaxFeatureCan && (
-        <FFormGroup name={'purchaseTaxRateId'} label={'Tax Rate'} inline={true}>
+        <FFormGroup
+          name={'purchaseTaxRateId'}
+          label={intl.get('common.tax_rate')}
+          inline={true}
+        >
           <TaxRatesSelect
             name={'purchaseTaxRateId'}
             items={taxRates}

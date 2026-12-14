@@ -10,6 +10,7 @@ import {
 } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useInvoiceFormContext } from './InvoiceFormProvider';
 import { useInvoiceFormBrandingTemplatesOptions } from './utils';
@@ -216,7 +217,7 @@ export function InvoiceFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={intl.get('common.branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -242,7 +243,7 @@ export function InvoiceFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={intl.get('common.customize_templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

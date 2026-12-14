@@ -1,5 +1,6 @@
 import { css } from '@emotion/css';
 import { x } from '@xstyled/emotion';
+import intl from 'react-intl-universal';
 import { SetupCongratsPage } from './SetupCongratsPage';
 import { SetupInitializingForm } from './SetupInitializingForm';
 import { SetupOrganizationPage } from './SetupOrganizationPage';
@@ -29,15 +30,15 @@ export function SetupWizardContent({
           items: itemsClassName,
         }}
       >
-        <Stepper.Step label={'Organization'}>
+        <Stepper.Step label={intl.get('common.organization')}>
           <SetupOrganizationPage />
         </Stepper.Step>
 
-        <Stepper.Step label={'Initializing'}>
+        <Stepper.Step label={intl.get('Initializing')}>
           <SetupInitializingForm />
         </Stepper.Step>
 
-        <Stepper.Step label={'Congrats'}>
+        <Stepper.Step label={intl.get('common.congrats')}>
           <SetupCongratsPage />
         </Stepper.Step>
       </Stepper>

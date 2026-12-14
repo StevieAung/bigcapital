@@ -1,6 +1,7 @@
 import { Button } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import { x } from '@xstyled/emotion';
+import intl from 'react-intl-universal';
 import type { CSSProperties } from 'react';
 import {
   FFormGroup,
@@ -33,6 +34,7 @@ interface DiscountTotalLineProps {
   discountAmount: string | number;
 }
 
+/** Renders discount total line using the active interface language. */
 export function DiscountTotalLine({
   currencyCode,
   discountAmount,
@@ -52,8 +54,16 @@ export function DiscountTotalLine({
   );
 
   const discountTypeItems = [
-    { text: currencyCode, value: 'amount', label: 'Fixed Amount' },
-    { text: '%', value: 'percentage', label: 'Percentage' },
+    {
+      text: currencyCode,
+      value: 'amount',
+      label: intl.get('common.fixed_amount'),
+    },
+    {
+      text: '%',
+      value: 'percentage',
+      label: intl.get('estimated_expenses.dialog.percentage'),
+    },
   ];
 
   const isDarkMode = useIsDarkMode();
@@ -69,7 +79,9 @@ export function DiscountTotalLine({
           alignItems={'center'}
           justifyContent={'space-between'}
         >
-          <x.span pr={2}>Discount</x.span>
+          <x.span pr={2}>
+            {intl.get('recurring_invoice.details.discount')}
+          </x.span>
           <FFormGroup
             name={'discount'}
             className={formGroupCss}

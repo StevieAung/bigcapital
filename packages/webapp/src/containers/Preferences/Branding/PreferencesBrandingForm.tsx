@@ -2,6 +2,7 @@ import { Intent } from '@blueprintjs/core';
 import { Formik, Form, FormikHelpers } from 'formik';
 import { omit } from 'lodash';
 import React, { CSSProperties } from 'react';
+import intl from 'react-intl-universal';
 import * as Yup from 'yup';
 import { PreferencesBrandingFormValues } from './_types';
 import { usePreferencesBrandingBoot } from './PreferencesBrandingBoot';
@@ -31,6 +32,7 @@ interface PreferencesBrandingFormProps {
   children: React.ReactNode;
 }
 
+/** Renders preferences branding form using the active interface language. */
 export const PreferencesBrandingForm = ({
   children,
 }: PreferencesBrandingFormProps) => {
@@ -49,6 +51,7 @@ export const PreferencesBrandingForm = ({
   } as PreferencesBrandingFormValues;
 
   // Handle the form submitting.
+  /** Submits the form and displays translated success or failure feedback. */
   const handleSubmit = async (
     values: PreferencesBrandingFormValues,
     { setSubmitting }: FormikHelpers<PreferencesBrandingFormValues>,
@@ -89,7 +92,7 @@ export const PreferencesBrandingForm = ({
     await updateOrganization({ ...__values });
 
     AppToaster.show({
-      message: 'Organization branding has been updated.',
+      message: intl.get('preferences.branding_updated'),
       intent: Intent.SUCCESS,
     });
   };

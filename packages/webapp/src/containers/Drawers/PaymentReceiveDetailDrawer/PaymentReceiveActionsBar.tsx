@@ -7,6 +7,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { usePaymentReceiveDetailContext } from './PaymentReceiveDetailProvider';
 import { PaymentReceiveMoreMenuItems } from './utils';
@@ -99,7 +100,7 @@ function PaymentsReceivedActionsBar({
           <NavbarDivider />
           <Button
             className={Classes.MINIMAL}
-            text={'Send Mail'}
+            text={intl.get('credit_note.action.send_mail')}
             icon={<Icon icon="envelope" />}
             onClick={handleMailPaymentReceive}
           />

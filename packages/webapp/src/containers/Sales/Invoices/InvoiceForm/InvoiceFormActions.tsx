@@ -1,7 +1,8 @@
 import { useFormikContext } from 'formik';
 import React from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
-import { InclusiveButtonOptions } from './constants';
+import { getInclusiveButtonOptions } from './constants';
 import { composeEntriesOnEditInclusiveTax } from './utils';
 import type { InvoiceFormValues } from './utils';
 import { FFormGroup, FSelect } from '@/components';
@@ -48,12 +49,12 @@ export function InvoiceExclusiveInclusiveSelect(
   return (
     <InclusiveFormGroup
       name={'inclusiveExclusiveTax'}
-      label={'Amounts are'}
+      label={intl.get('recurring_invoice.field.amounts_are')}
       inline={true}
     >
       <FSelect
         name={'inclusiveExclusiveTax'}
-        items={InclusiveButtonOptions}
+        items={getInclusiveButtonOptions()}
         textAccessor={'label'}
         labelAccessor={() => ''}
         valueAccessor={'key'}

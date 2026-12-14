@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React, { useCallback } from 'react';
+import intl from 'react-intl-universal';
 import { ActionsMenu, useUsersListColumns } from './components';
 import { useUsersListContext } from './UsersProvider';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
@@ -76,7 +77,7 @@ function UsersDataTableInner({
       resendInviation(user.id)
         .then(() => {
           AppToaster.show({
-            message: 'User invitation has been re-sent to the user.',
+            message: intl.get('preferences.invitation_resent'),
             intent: Intent.SUCCESS,
           });
         })
@@ -84,8 +85,7 @@ function UsersDataTableInner({
           const errors = err?.data?.errors ?? [];
           if (errors.find((e) => e.type === 'USER_RECENTLY_INVITED')) {
             AppToaster.show({
-              message:
-                'This person was recently invited. No need to invite them again just yet.',
+              message: intl.get('preferences.invitation_recently_sent'),
               intent: Intent.WARNING,
             });
           }

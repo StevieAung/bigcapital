@@ -10,6 +10,7 @@ import {
 } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { usePaymentReceiveFormContext } from './PaymentReceiveFormProvider';
 import { usePaymentReceivedFormBrandingTemplatesOptions } from './utils';
@@ -126,7 +127,7 @@ export function PaymentReceiveFormFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={intl.get('common.branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -153,7 +154,7 @@ export function PaymentReceiveFormFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={intl.get('common.customize_templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

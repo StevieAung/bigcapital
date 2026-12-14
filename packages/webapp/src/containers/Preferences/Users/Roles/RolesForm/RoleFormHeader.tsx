@@ -50,7 +50,7 @@ export function RoleFormHeader() {
         <FTextArea
           name={'roleDescription'}
           autoResize={true}
-          placeholder="Max. 500 characters"
+          placeholder={intl.get('common.max_500_characters')}
           fill
           fastField
         />

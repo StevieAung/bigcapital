@@ -11,7 +11,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     href: '/preferences/general',
   },
   {
-    text: 'Branding',
+    text: <T id={'common.branding'} />,
     disabled: false,
     href: '/preferences/branding',
   },
@@ -24,7 +24,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     },
   },
   {
-    text: 'Billing',
+    text: <T id={'billing'} />,
     href: '/preferences/billing',
     cloudOnly: true,
   },
@@ -37,7 +37,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     href: '/preferences/security',
   },
   {
-    text: 'Payment Methods',
+    text: <T id={'payment_methods'} />,
     href: '/preferences/payment-methods',
   },
   {
@@ -94,7 +94,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
   //   href: '/preferences/integrations'
   // },
   {
-    text: 'API Keys',
+    text: <T id={'api_key.title'} />,
     disabled: false,
     href: '/preferences/api-keys',
   },

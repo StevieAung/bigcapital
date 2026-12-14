@@ -27,7 +27,7 @@ export const MONTHS = [
   'december',
 ];
 
-export const ACCEPTED_LOCALES = ['en', 'ar'];
+export { ACCEPTED_LOCALES } from '../Organization.constants';
 
 export const ERRORS = {
   TENANT_DATABASE_UPGRADED: 'TENANT_DATABASE_UPGRADED',

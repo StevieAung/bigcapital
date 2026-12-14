@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import { Form, Formik, FormikHelpers } from 'formik';
+import intl from 'react-intl-universal';
 import { PaymentReceivedSendMailFormSchema } from './_types';
 import { PaymentReceivedSendMailFormValues } from './_types';
 import { usePaymentReceivedSendMailBoot } from './PaymentReceivedMailBoot';
@@ -24,6 +25,7 @@ interface PaymentReceivedSendMailFormProps {
   children: React.ReactNode;
 }
 
+/** Renders payment received send mail form using the active interface language. */
 export function PaymentReceivedSendMailForm({
   children,
 }: PaymentReceivedSendMailFormProps) {
@@ -38,6 +40,7 @@ export function PaymentReceivedSendMailForm({
     ...initialValues,
     ...transformToForm(paymentReceivedMailState, initialValues),
   };
+  /** Submits the form and displays translated success or failure feedback. */
   const handleSubmit = (
     values: PaymentReceivedSendMailFormValues,
     { setSubmitting }: FormikHelpers<PaymentReceivedSendMailFormValues>,
@@ -53,7 +56,7 @@ export function PaymentReceivedSendMailForm({
     ])
       .then(() => {
         AppToaster.show({
-          message: 'The invoice mail has been sent to the customer.',
+          message: intl.get('invoice.mail_sent'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -62,7 +65,7 @@ export function PaymentReceivedSendMailForm({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong!',
+          message: intl.get('something_went_wrong'),
           intent: Intent.SUCCESS,
         });
       });

@@ -14,6 +14,7 @@ import {
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useBulkDeleteInvoicesDialog } from '../hooks/use-bulk-delete-accounts-dialog';
 import { useInvoicesListContext } from './InvoicesListProvider';
@@ -52,6 +53,7 @@ interface InvoiceActionsBarProps
   invoicesFilterRoles: any[];
 }
 
+/** Renders invoice actions bar using the active interface language. */
 function InvoiceActionsBar({
   searchKeyword = '',
   setInvoicesTableState,
@@ -202,7 +204,7 @@ function InvoiceActionsBar({
             <Menu>
               <MenuItem
                 onClick={handleCustomizeBtnClick}
-                text={'Customize Templates'}
+                text={intl.get('common.customize_templates')}
               />
             </Menu>
           }

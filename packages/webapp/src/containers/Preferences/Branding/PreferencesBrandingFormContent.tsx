@@ -1,5 +1,6 @@
 import { Button, Classes, Intent, Text } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import styles from './PreferencesBranding.module.scss';
 import type { PreferencesBrandingFormValues } from './_types';
 import { FFormGroup, Group, Stack } from '@/components';
@@ -7,10 +8,11 @@ import { FColorInput } from '@/components/Forms/FColorInput';
 import { CompanyLogoUpload } from '@/containers/ElementCustomize/components/CompanyLogoUpload';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
 
+/** Renders preferences branding form content using the active interface language. */
 export function PreferencesBrandingFormContent() {
   return (
     <Stack style={{ flex: '1' }} spacing={10}>
-      <FFormGroup name={'companyLogo'} label={'Company Logo'}>
+      <FFormGroup name={'companyLogo'} label={intl.get('common.company_logo')}>
         <Group spacing={15} align={'left'}>
           <BrandingCompanyLogoUpload />
           <BrandingCompanyLogoDesc />
@@ -19,10 +21,8 @@ export function PreferencesBrandingFormContent() {
 
       <FFormGroup
         name={'primaryColor'}
-        label={'Primary Color'}
-        helperText={
-          'Note: These preferences will be applied across PDF and mail templates, including the customer payment page.'
-        }
+        label={intl.get('common.primary_color')}
+        helperText={intl.get('preferences.branding_templates_hint')}
       >
         <FColorInput name={'primaryColor'} />
       </FFormGroup>
@@ -30,6 +30,7 @@ export function PreferencesBrandingFormContent() {
   );
 }
 
+/** Renders preferences branding form footer using the active interface language. */
 export function PreferencesBrandingFormFooter() {
   const { isSubmitting } = useFormikContext<PreferencesBrandingFormValues>();
   const isDarkMode = useIsDarkMode();
@@ -42,7 +43,7 @@ export function PreferencesBrandingFormFooter() {
       }}
     >
       <Button intent={Intent.PRIMARY} type={'submit'} loading={isSubmitting}>
-        Submit
+        {intl.get('submit')}
       </Button>
     </Group>
   );
@@ -69,15 +70,15 @@ export function BrandingCompanyLogoUpload() {
   );
 }
 
+/** Renders branding company logo desc using the active interface language. */
 function BrandingCompanyLogoDesc() {
   return (
     <Stack spacing={10} style={{ fontSize: 12, paddingTop: 12, flex: 1 }}>
       <Text className={Classes.TEXT_MUTED}>
-        This logo will be displayed in transaction PDFs and email notifications.
+        {intl.get('preferences.logo_usage_hint')}
       </Text>
       <Text className={Classes.TEXT_MUTED}>
-        Preferred Image Dimensions: 240 × 240 pixels @ 72 DPI Maximum File Size:
-        1MB
+        {intl.get('preferences.logo_dimensions_hint')}
       </Text>
     </Stack>
   );

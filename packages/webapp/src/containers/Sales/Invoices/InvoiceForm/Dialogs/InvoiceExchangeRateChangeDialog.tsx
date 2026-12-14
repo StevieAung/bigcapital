@@ -1,5 +1,6 @@
 import { Button, Classes, Intent } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
+import intl from 'react-intl-universal';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
@@ -26,7 +27,7 @@ function InvoiceExchangeRateChangeDialogInner({
   return (
     <Dialog
       name={dialogName}
-      title={'Kindly take care of new rates'}
+      title={intl.get('common.kindly_take_care_of_new_rates')}
       autoFocus={true}
       canEscapeKeyClose={true}
       isOpen={isOpen}
@@ -34,20 +35,16 @@ function InvoiceExchangeRateChangeDialogInner({
     >
       <DialogSuspense>
         <div className={Classes.DIALOG_BODY}>
-          <p>
-            The item rates have been <strong>adjusted</strong> to the new
-            currency using realtime exchange rate.
-          </p>
+          <p>{intl.get('invoice.exchange_rate_adjusted')}</p>
 
           <p style={{ marginBottom: '30px' }}>
-            Make sure to check that the item rates match the current exchange
-            rate of the newly selected currency before saving the transaction.
+            {intl.get('invoice.exchange_rate_review_hint')}
           </p>
         </div>
 
         <div className={Classes.DIALOG_FOOTER}>
           <Button onClick={handleConfirm} intent={Intent.PRIMARY} fill>
-            Ok
+            {intl.get('oK_')}
           </Button>
         </div>
       </DialogSuspense>

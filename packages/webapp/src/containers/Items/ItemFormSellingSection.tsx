@@ -27,6 +27,7 @@ import { ACCOUNT_PARENT_TYPE } from '@/constants/accountTypes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { useFeatureCan } from '@/hooks/state';
 
+/** Renders item form selling section using the active interface language. */
 export function ItemFormSellingSection() {
   const { accounts, taxRates } = useItemFormContext();
   const baseCurrency = useCurrentOrganizationBaseCurrency();
@@ -37,7 +38,9 @@ export function ItemFormSellingSection() {
 
   return (
     <Box data-section-id="selling">
-      <ItemFormSectionTitle>Selling details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>
+        {intl.get('common.selling_details')}
+      </ItemFormSectionTitle>
 
       {/*------------- Sellable checkbox ------------- */}
       <FFormGroup
@@ -97,7 +100,11 @@ export function ItemFormSellingSection() {
 
       {/*------------- Sell Tax Rate ------------- */}
       {isSalesTaxFeatureCan && (
-        <FFormGroup name={'sellTaxRateId'} label={'Tax Rate'} inline={true}>
+        <FFormGroup
+          name={'sellTaxRateId'}
+          label={intl.get('common.tax_rate')}
+          inline={true}
+        >
           <TaxRatesSelect name={'sellTaxRateId'} items={taxRates} allowCreate />
         </FFormGroup>
       )}

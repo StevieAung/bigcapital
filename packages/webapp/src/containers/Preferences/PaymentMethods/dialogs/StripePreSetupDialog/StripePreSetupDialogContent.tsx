@@ -1,5 +1,6 @@
 import { Button, DialogBody, DialogFooter, Intent } from '@blueprintjs/core';
 import { useState } from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { usePaymentMethodsBoot } from '../../PreferencesPaymentMethodsBoot';
 import { Stack } from '@/components';
@@ -10,6 +11,7 @@ import { DollarIcon } from '@/icons/Dollar';
 import { LayoutAutoIcon } from '@/icons/LayoutAuto';
 import { SwitchIcon } from '@/icons/SwitchIcon';
 
+/** Renders stripe pre setup dialog content using the active interface language. */
 export function StripePreSetupDialogContent() {
   const { name } = useDialogContext();
   const { closeDialog } = useDialogActions();
@@ -35,31 +37,28 @@ export function StripePreSetupDialogContent() {
             <PaymentFeatureIcon>
               <LayoutAutoIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            If you're already using Stripe, you can connect your Stripe account
-            to Bigcapital.
+            {intl.get('preferences.stripe_connect_existing')}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <DollarIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            Stripe applies a processing fee for each card payment, but we only
-            charge for the application subscription.
+            {intl.get('preferences.stripe_processing_fee')}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <CreditCard2Icon size={16} />
             </PaymentFeatureIcon>{' '}
-            Customers can pay invoice using credit card, debit card or digital
-            wallets like Apple Pay or Google Pay.
+            {intl.get('preferences.stripe_payment_options')}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <SwitchIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            You can enable or disable card payments for each invoice
+            {intl.get('preferences.stripe_enable_per_invoice')}
           </PaymentFeatureItem>
         </Stack>
       </DialogBody>
@@ -67,13 +66,13 @@ export function StripePreSetupDialogContent() {
       <DialogFooter
         actions={
           <>
-            <Button onClick={handleCancelBtnClick}>Cancel</Button>
+            <Button onClick={handleCancelBtnClick}>{intl.get('cancel')}</Button>
             <Button
               intent={Intent.PRIMARY}
               onClick={handleSetUpBtnClick}
               loading={isRedirecting}
             >
-              Set Up Stripe
+              {intl.get('common.set_up_stripe')}
             </Button>
           </>
         }

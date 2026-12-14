@@ -1,4 +1,5 @@
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { composeEntriesOnEditInclusiveTax, type BillFormValues } from './utils';
 import { FFormGroup, FSelect } from '@/components';
@@ -41,7 +42,7 @@ export function BillExclusiveInclusiveSelect(props: Record<string, unknown>) {
   return (
     <InclusiveFormGroup
       name={'inclusiveExclusiveTax'}
-      label={'Amounts are'}
+      label={intl.get('recurring_invoice.field.amounts_are')}
       inline={true}
     >
       <FSelect

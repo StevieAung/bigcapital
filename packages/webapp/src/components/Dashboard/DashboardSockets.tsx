@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import intl from 'react-intl-universal';
 import { io } from 'socket.io-client';
 import { AppToaster, FormattedMessage as T } from '@/components';
 import { workspacesKeys } from '@/ee/workspaces/hooks/query';
@@ -37,7 +38,7 @@ export function DashboardSockets() {
       });
 
       AppToaster.show({
-        message: 'The Plaid connected accounts have been updated.',
+        message: intl.get('banking.plaid_accounts_updated'),
         intent: Intent.SUCCESS,
       });
     });

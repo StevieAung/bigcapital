@@ -25,7 +25,7 @@ export const MONTHS = [
   'december',
 ];
 
-export const ACCEPTED_LOCALES = ['en', 'ar'];
+export const ACCEPTED_LOCALES = ['en', 'ar', 'my'];
 
 export const ERRORS = {
   JOB_NOT_FOUND: 'JOB_NOT_FOUND',

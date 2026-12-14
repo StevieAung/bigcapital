@@ -1,4 +1,5 @@
 import React from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { useInvoiceDetailDrawerContext } from './InvoiceDetailDrawerProvider';
 import {
@@ -48,7 +49,7 @@ export function InvoiceDetailTableFooter() {
         )}
         {invoice.adjustmentFormatted && (
           <TotalLine
-            title="Adjustment"
+            title={intl.get('adjustment')}
             value={invoice.adjustmentFormatted}
             textStyle={TotalLineTextStyle.Regular}
           />

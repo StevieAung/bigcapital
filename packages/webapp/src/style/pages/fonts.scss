@@ -1,10 +1,19 @@
-
+// Noto Sans Myanmar (SIL Open Font License, see fonts/NotoSansMyanmar-OFL.txt).
+@font-face {
+  font-family: 'Noto Sans Myanmar';
+  src: url('@/style/fonts/NotoSansMyanmar-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 // Noto Sans
 // -------------------------------------
 @font-face {
   font-family: Noto Sans;
-  src: local('Noto Sans'), url('../fonts/NotoSans-SemiBold.woff') format('woff');
+  src:
+    local('Noto Sans'),
+    url('../fonts/NotoSans-SemiBold.woff') format('woff');
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -12,7 +21,9 @@
 
 @font-face {
   font-family: Noto Sans;
-  src: local('Noto Sans'), url('../fonts/NotoSans-Regular.woff') format('woff');
+  src:
+    local('Noto Sans'),
+    url('../fonts/NotoSans-Regular.woff') format('woff');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -20,7 +31,9 @@
 
 @font-face {
   font-family: Noto Sans;
-  src: local('Noto Sans'), url('../fonts/NotoSans-Medium.woff') format('woff');
+  src:
+    local('Noto Sans'),
+    url('../fonts/NotoSans-Medium.woff') format('woff');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -28,7 +41,9 @@
 
 @font-face {
   font-family: Noto Sans;
-  src: local('Noto Sans'), url('../fonts/NotoSans-Black.woff') format('woff');
+  src:
+    local('Noto Sans'),
+    url('../fonts/NotoSans-Black.woff') format('woff');
   font-style: normal;
   font-weight: 900;
   font-display: swap;
@@ -39,7 +54,8 @@
 //  Segoe UI Arabic - Regular
 @font-face {
   font-family: 'Segoe UI';
-  src: local('Noto Sans'),
+  src:
+    local('Noto Sans'),
     url('../fonts/SegoeArabicUI-Regular.woff2') format('woff');
   font-style: normal;
   font-weight: 400;
@@ -49,7 +65,8 @@
 //  Segoe UI Arabic - Bold
 @font-face {
   font-family: 'Segoe UI';
-  src: local('Noto Sans'),
+  src:
+    local('Noto Sans'),
     url('../fonts/SegoeArabicUI-Bold.woff2') format('woff');
   font-style: normal;
   font-weight: 900;
@@ -59,7 +76,8 @@
 // Segoe UI Arabic - Semi Bold
 @font-face {
   font-family: 'Segoe UI';
-  src: local('Noto Sans'),
+  src:
+    local('Noto Sans'),
     url('../fonts/SegoeArabicUI-SemiBold.woff2') format('woff');
   font-style: normal;
   font-weight: 500;

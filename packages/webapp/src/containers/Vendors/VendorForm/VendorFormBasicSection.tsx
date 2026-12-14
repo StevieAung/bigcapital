@@ -18,13 +18,16 @@ import {
 } from '@/components';
 import { useAutofocus } from '@/hooks';
 
+/** Renders vendor form basic section using the active interface language. */
 export function VendorFormBasicSection() {
   const firstNameFieldRef = useAutofocus<HTMLInputElement>();
   const { syncDisplayName, createFieldOnChange } = useDisplayNameSynchronizer();
 
   return (
     <Box data-section-id="primary">
-      <VendorFormSectionTitle>Vendor details</VendorFormSectionTitle>
+      <VendorFormSectionTitle>
+        {intl.get('common.vendor_details')}
+      </VendorFormSectionTitle>
 
       {/**----------- Contact name -----------*/}
       <FFormGroup
@@ -66,8 +69,8 @@ export function VendorFormBasicSection() {
 
       <FFormGroup
         name={'code'}
-        label={'Vendor Code'}
-        helperText="Add a unique account number to identify, reference and search for the contact."
+        label={intl.get('common.vendor_code')}
+        helperText={intl.get('contact.account_number_hint')}
         inline
         fastField
       >
@@ -99,7 +102,7 @@ export function VendorFormBasicSection() {
       <FFormGroup
         name={'displayName'}
         label={intl.get('display_name')}
-        helperText="This is the name that appears on invoices and emails."
+        helperText={intl.get('contact.display_name_hint')}
         inline
         fastField
       >

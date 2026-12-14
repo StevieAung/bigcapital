@@ -11,6 +11,7 @@ import { PaymentOptionsButtonPopver } from '@/containers/PaymentMethods/SelectPa
 import { MastercardIcon } from '@/icons/Mastercard';
 import { VisaIcon } from '@/icons/Visa';
 
+/** Renders invoice form footer left using the active interface language. */
 export function InvoiceFormFooterLeft() {
   const { paymentServices } = useInvoiceFormContext();
   const history = useHistory();
@@ -51,11 +52,11 @@ export function InvoiceFormFooterLeft() {
 
       {/* --------- Payment Options --------- */}
       <PaymentOptionsFormGroup
-        label={'Payment Options'}
+        label={intl.get('common.payment_options')}
         name={'paymentMethodId'}
       >
         <PaymentOptionsText>
-          Select an online payment option to get paid faster{' '}
+          {intl.get('invoice.select_online_payment_option')}{' '}
           <Group spacing={6} style={{ marginLeft: 8 }}>
             <VisaIcon />
             <MastercardIcon />
@@ -67,12 +68,12 @@ export function InvoiceFormFooterLeft() {
               small
               minimal
             >
-              Setup payment gateways
+              {intl.get('common.setup_payment_gateways')}
             </PaymentOptionsButton>
           ) : (
             <PaymentOptionsButtonPopver paymentMethods={paymentServices ?? []}>
               <PaymentOptionsButton intent={Intent.PRIMARY} small minimal>
-                Payment Options
+                {intl.get('common.payment_options')}
               </PaymentOptionsButton>
             </PaymentOptionsButtonPopver>
           )}

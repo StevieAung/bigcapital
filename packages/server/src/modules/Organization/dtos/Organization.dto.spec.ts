@@ -1,9 +1,57 @@
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { UpdateOrganizationDto } from './Organization.dto';
+import {
+  BuildOrganizationDto,
+  UpdateOrganizationDto,
+} from './Organization.dto';
 import { DATE_FORMATS as ORGANIZATION_DATE_FORMATS } from '../Organization.constants';
 import { DATE_FORMATS as OFFERED_DATE_FORMATS } from '../../Miscellaneous/Miscellaneous.constants';
 import { GetDateFormatsService } from '../../Miscellaneous/queries/GetDateFormats.service';
+
+/** Verifies supported locales on both organization creation and updates. */
+async function acceptsOrganizationLanguage(language: string) {
+  const build = plainToInstance(BuildOrganizationDto, {
+    name: 'Myanmar organization',
+    location: 'MM',
+    baseCurrency: 'MMK',
+    timezone: 'Asia/Yangon',
+    fiscalYear: 'april',
+    language,
+  });
+  const update = plainToInstance(UpdateOrganizationDto, { language });
+
+  expect(await validate(build)).toEqual([]);
+  expect(await validate(update)).toEqual([]);
+}
+
+/** Rejects unknown locale codes before they can be persisted. */
+async function rejectsOrganizationLanguage() {
+  const update = plainToInstance(UpdateOrganizationDto, {
+    language: 'unknown',
+  });
+  expect(await validate(update)).toEqual([
+    expect.objectContaining({ property: 'language' }),
+  ]);
+  const build = plainToInstance(BuildOrganizationDto, {
+    name: 'Myanmar organization',
+    location: 'MM',
+    baseCurrency: 'MMK',
+    timezone: 'Asia/Yangon',
+    fiscalYear: 'april',
+    language: 'unknown',
+  });
+  expect(await validate(build)).toEqual([
+    expect.objectContaining({ property: 'language' }),
+  ]);
+}
+
+/** Registers organization language compatibility checks. */
+function organizationLanguageTests() {
+  it.each(['en', 'ar', 'my'])('accepts %s', acceptsOrganizationLanguage);
+  it('rejects unsupported languages', rejectsOrganizationLanguage);
+}
+
+describe('Organization language', organizationLanguageTests);
 
 describe('UpdateOrganizationDto dateFormat', () => {
   it('accepts the short US format MMM DD, YYYY', async () => {

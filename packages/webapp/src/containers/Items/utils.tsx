@@ -95,6 +95,7 @@ export const useItemFormInitialValues = (
   );
 };
 
+/** Returns the translated label for an item type. */
 export const transitionItemTypeKeyToLabel = (itemTypeKey: string): string => {
   const table: Record<string, string> = {
     service: intl.get('service'),
@@ -104,6 +105,7 @@ export const transitionItemTypeKeyToLabel = (itemTypeKey: string): string => {
 };
 
 // handle delete errors.
+/** Displays translated notifications when deletion fails. */
 export const handleDeleteErrors = (errors: ItemError[]): void => {
   if (
     errors.find(
@@ -330,7 +332,7 @@ export function useWatchItemError(itemQuery: ItemQuery): void {
       ?.response?.status;
     if (isError && includes([400, 404], status)) {
       AppToaster.show({
-        message: 'The given item not found.',
+        message: intl.get('common.the_given_item_not_found'),
         intent: Intent.DANGER,
       });
       history.push('/items');

@@ -64,6 +64,7 @@ export function SetupOrganizationForm({
   );
 }
 
+/** Renders setup organization fields using the active interface language. */
 export function SetupOrganizationFields() {
   const fiscalYears = getFiscalYear();
   const languages = getLanguages();
@@ -121,7 +122,12 @@ export function SetupOrganizationFields() {
 
         {/* ---------- Language ---------- */}
         <Col xs={6}>
-          <FFormGroup name={'language'} label={intl.get('language')} fastField>
+          <FFormGroup
+            name={'language'}
+            label={intl.get('language')}
+            data-testId="organization-language"
+            fastField
+          >
             <FSelect
               name={'language'}
               items={languages}

@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import { Formik, FormikHelpers } from 'formik';
 import React from 'react';
+import intl from 'react-intl-universal';
 import * as Yup from 'yup';
 import { usePaymentMethodsBoot } from '../PreferencesPaymentMethodsBoot';
 import { useStripeIntegrationEditBoot } from './StripeIntegrationEditBoot';
@@ -26,6 +27,7 @@ interface StripeIntegrationEditFormProps {
   children: React.ReactNode;
 }
 
+/** Renders stripe integration edit form using the active interface language. */
 export function StripeIntegrationEditForm({
   children,
 }: StripeIntegrationEditFormProps) {
@@ -41,13 +43,14 @@ export function StripeIntegrationEditForm({
     ...initialValues,
     ...transformToForm(paymentMethod?.options, initialValues),
   };
+  /** Saves the integration settings and displays translated feedback. */
   const onSubmit = (
     values: StripeIntegrationFormValues,
     { setSubmitting }: FormikHelpers<StripeIntegrationFormValues>,
   ) => {
     if (!paymentMethodId) {
       AppToaster.show({
-        message: 'Payment method ID is missing.',
+        message: intl.get('preferences.payment_method_missing'),
         intent: Intent.DANGER,
       });
       return;
@@ -62,7 +65,7 @@ export function StripeIntegrationEditForm({
     })
       .then(() => {
         AppToaster.show({
-          message: 'The Stripe settings have been updated.',
+          message: intl.get('preferences.stripe_settings_updated'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -71,7 +74,7 @@ export function StripeIntegrationEditForm({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: intl.get('something_wentwrong'),
           intent: Intent.DANGER,
         });
       });

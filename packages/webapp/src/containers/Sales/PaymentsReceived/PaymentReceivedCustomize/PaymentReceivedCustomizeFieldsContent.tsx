@@ -1,11 +1,13 @@
 import { Classes } from '@blueprintjs/core';
-import { fieldsGroups } from './constants';
+import intl from 'react-intl-universal';
+import { getFieldsGroups } from './constants';
 import { Stack } from '@/components';
 import {
   ElementCustomizeContentItemFieldGroup,
   ElementCustomizeFieldsGroup,
 } from '@/containers/ElementCustomize/ElementCustomizeFieldsGroup';
 
+/** Renders payment received customize content fields using the active interface language. */
 export function PaymentReceivedCustomizeContentFields() {
   return (
     <Stack
@@ -13,15 +15,16 @@ export function PaymentReceivedCustomizeContentFields() {
       style={{ padding: 20, paddingBottom: 40, flex: '1 1 auto' }}
     >
       <Stack spacing={10}>
-        <h3 style={{ fontWeight: 500 }}>Payment Content</h3>
+        <h3 style={{ fontWeight: 500 }}>
+          {intl.get('common.payment_content')}
+        </h3>
         <p className={Classes.TEXT_MUTED}>
-          Customize your payment receipt by editing the items label or hiding
-          some items to match your needs.
+          {intl.get('payment_receive.customize_content_hint')}
         </p>
       </Stack>
 
       <Stack>
-        {fieldsGroups.map((group) => (
+        {getFieldsGroups().map((group) => (
           <ElementCustomizeFieldsGroup label={group.label}>
             {group.fields.map((item, index) => (
               <ElementCustomizeContentItemFieldGroup

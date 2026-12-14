@@ -48,10 +48,7 @@ function ExpenseDeleteEntriesAlertInner({
       onConfirm={handleConfirm}
       loading={false}
     >
-      <p>
-        Clearing the table lines will delete all expense amounts were applied,
-        Is this okay?
-      </p>
+      <p>{intl.get('expense.clear_entries_confirmation')}</p>
     </Alert>
   );
 }

@@ -48,10 +48,7 @@ function JournalDeleteEntriesAlertInner({
       onConfirm={handleConfirm}
       loading={false}
     >
-      <p>
-        Clearing the table lines will delete all credits and debits were
-        applied, Is this okay?
-      </p>
+      <p>{intl.get('journal.clear_entries_confirmation')}</p>
     </Alert>
   );
 }

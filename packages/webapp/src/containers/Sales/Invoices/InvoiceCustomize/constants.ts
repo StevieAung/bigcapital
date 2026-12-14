@@ -1,3 +1,4 @@
+import intl from 'react-intl-universal';
 export const MANAGE_LINK_URL = '/preferences/payment-methods';
 
 export const initialValues = {
@@ -63,75 +64,80 @@ export const initialValues = {
   showStatement: true,
 };
 
-export const fieldsGroups = [
+/** Returns editor labels in the active interface language without changing document defaults. */
+export const getFieldsGroups = () => [
   {
-    label: 'Header',
+    label: intl.get('common.header'),
     fields: [
       {
         labelKey: 'invoiceNumberLabel',
         enableKey: 'showInvoiceNumber',
-        label: 'Invoice No.',
+        label: intl.get('common.invoice_no'),
       },
       {
         labelKey: 'dateIssueLabel',
         enableKey: 'showDateIssue',
-        label: 'Issue Date',
+        label: intl.get('common.issue_date'),
       },
       {
         labelKey: 'dueDateLabel',
         enableKey: 'showDueDate',
-        label: 'Due Date',
+        label: intl.get('sales.column.due_date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: intl.get('common.bill_to'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: intl.get('common.billed_from'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: intl.get('common.totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: intl.get('recurring_journal.details.subtotal'),
       },
       {
         labelKey: 'discountLabel',
         enableKey: 'showDiscount',
-        label: 'Discount',
+        label: intl.get('recurring_invoice.details.discount'),
       },
-      { enableKey: 'showTaxes', label: 'Taxes' },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { enableKey: 'showTaxes', label: intl.get('common.taxes') },
+      {
+        labelKey: 'totalLabel',
+        enableKey: 'showTotal',
+        label: intl.get('budget.form.total'),
+      },
       {
         labelKey: 'paymentMadeLabel',
         enableKey: 'showPaymentMade',
-        label: 'Payment Made',
+        label: intl.get('permissions.payment_made'),
       },
       {
         labelKey: 'dueAmountLabel',
         enableKey: 'showDueAmount',
-        label: 'Due Amount',
+        label: intl.get('due_amount'),
       },
     ],
   },
   {
-    label: 'Footer',
+    label: intl.get('common.footer'),
     fields: [
       {
         labelKey: 'termsConditionsLabel',
         enableKey: 'showTermsConditions',
-        label: 'Terms & Conditions',
+        label: intl.get('pref.receipts.termsConditions.field'),
       },
       {
         labelKey: 'statementLabel',
         enableKey: 'showStatement',
-        label: 'Statement',
+        label: intl.get('payment_made_form.label.statement'),
         labelPlaceholder: 'Statement',
       },
     ],

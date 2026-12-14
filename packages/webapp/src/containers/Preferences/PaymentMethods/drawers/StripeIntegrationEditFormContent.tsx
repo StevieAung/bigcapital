@@ -1,11 +1,13 @@
 import { Button, Intent } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import { useStripeIntegrationEditBoot } from './StripeIntegrationEditBoot';
 import { AccountsSelect, FFormGroup, Group, Stack } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { ACCOUNT_TYPE } from '@/constants';
 import { useDrawerActions } from '@/hooks/state';
 
+/** Renders stripe integration edit form content using the active interface language. */
 export function StripeIntegrationEditFormContent() {
   const { accounts } = useStripeIntegrationEditBoot();
 
@@ -13,9 +15,9 @@ export function StripeIntegrationEditFormContent() {
     <Stack spacing={0} style={{ padding: 20 }}>
       <FFormGroup
         name={'bankAccountId'}
-        label={'Bank Account'}
+        label={intl.get('common.bank_account')}
         style={{ maxWidth: 300 }}
-        helperText={'The bank account where the Stripe payout is deposited.'}
+        helperText={intl.get('preferences.stripe_bank_account_hint')}
       >
         <AccountsSelect
           name={'bankAccountId'}
@@ -29,11 +31,9 @@ export function StripeIntegrationEditFormContent() {
 
       <FFormGroup
         name={'clearingAccountId'}
-        label={'Clearing Account'}
+        label={intl.get('common.clearing_account')}
         subLabel="Liability Account"
-        helperText={
-          'Clearing account tracks all payments collected through Stripe.'
-        }
+        helperText={intl.get('preferences.stripe_clearing_account_hint')}
         style={{ maxWidth: 300 }}
       >
         <AccountsSelect
@@ -49,6 +49,7 @@ export function StripeIntegrationEditFormContent() {
   );
 }
 
+/** Renders stripe integration edit form footer using the active interface language. */
 export function StripeIntegrationEditFormFooter() {
   const { name } = useDrawerContext();
   const { closeDrawer } = useDrawerActions();
@@ -69,9 +70,9 @@ export function StripeIntegrationEditFormFooter() {
           loading={isSubmitting}
           onClick={handleSubmitBtnClick}
         >
-          Save
+          {intl.get('save')}
         </Button>
-        <Button onClick={handleCancelBtnClick}>Cancel</Button>
+        <Button onClick={handleCancelBtnClick}>{intl.get('cancel')}</Button>
       </Group>
     </>
   );

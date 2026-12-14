@@ -69,10 +69,12 @@ export const ActionsCell = (props: ActionsCellProps) => {
   );
 };
 
+/** Renders currency name accessor using the active interface language. */
 export const CurrencyNameAccessor = (value: Currency) => {
   return (
     <CurrencyNameRoot>
-      {value.currencyName} {value.isBaseCurrency && <Tag>Base Currency</Tag>}
+      {value.currencyName}{' '}
+      {value.isBaseCurrency && <Tag>{intl.get('base_currency')}</Tag>}
     </CurrencyNameRoot>
   );
 };
@@ -82,6 +84,7 @@ const CurrencyNameRoot = styled.div`
   gap: 8px;
 `;
 
+/** Provides currencies table columns in the active interface language. */
 export function useCurrenciesTableColumns() {
   return useMemo(
     () => [

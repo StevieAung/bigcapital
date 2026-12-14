@@ -1,5 +1,6 @@
 import { Button, Classes } from '@blueprintjs/core';
 import clsx from 'classnames';
+import intl from 'react-intl-universal';
 import { Icon } from '../Icon';
 import { Box, BoxProps, Group } from '../Layout';
 import styles from './Aside.module.scss';
@@ -14,6 +15,7 @@ interface AsideProps extends BoxProps {
   className?: string;
 }
 
+/** Renders aside using the active interface language. */
 export function Aside({
   title,
   onClose,
@@ -32,7 +34,7 @@ export function Aside({
         {title}
         {hideCloseButton !== true && (
           <Button
-            aria-label="Close"
+            aria-label={intl.get('close')}
             className={Classes.DIALOG_CLOSE_BUTTON}
             icon={
               <Icon icon={'smallCross'} color={isDarkMode ? '#fff' : '#000'} />

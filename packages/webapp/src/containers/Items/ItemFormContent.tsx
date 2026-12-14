@@ -1,10 +1,12 @@
 import { Tab, Tabs } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import { useState } from 'react';
+import intl from 'react-intl-universal';
 import { ItemFormSections } from './ItemFormFields';
 import { ItemFormFloatingActions } from './ItemFormFloatingActions';
 import { Card, Group } from '@/components';
 
+/** Renders item form content using the active interface language. */
 export function ItemFormContent() {
   const [selectedTabId, setSelectedTabId] = useState<string>('primary');
 
@@ -38,10 +40,10 @@ export function ItemFormContent() {
           `}
           vertical
         >
-          <Tab id={'primary'} title={'Basic'} />
-          <Tab id={'selling'} title={'Selling'} />
-          <Tab id={'purchasing'} title={'Purchasing'} />
-          <Tab id={'inventory'} title={'Inventory'} />
+          <Tab id={'primary'} title={intl.get('basic')} />
+          <Tab id={'selling'} title={intl.get('common.selling')} />
+          <Tab id={'purchasing'} title={intl.get('common.purchasing')} />
+          <Tab id={'inventory'} title={intl.get('inventory')} />
         </Tabs>
 
         <ItemFormSections />

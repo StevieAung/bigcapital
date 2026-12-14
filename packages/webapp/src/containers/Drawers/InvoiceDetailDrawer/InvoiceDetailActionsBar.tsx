@@ -9,6 +9,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useInvoiceDetailDrawerContext } from './InvoiceDetailDrawerProvider';
 import { BadDebtMenuItem } from './utils';
@@ -153,7 +154,7 @@ function InvoiceDetailActionsBarInner({
         </Can>
         <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
           <Button
-            text={'Send Mail'}
+            text={intl.get('credit_note.action.send_mail')}
             icon={<Icon icon="envelope" />}
             onClick={handleMailInvoice}
             className={Classes.MINIMAL}
@@ -178,7 +179,11 @@ function InvoiceDetailActionsBarInner({
           />
         </Can>
         <NavbarDivider />
-        <Tooltip content="Share" position={Position.BOTTOM} minimal>
+        <Tooltip
+          content={intl.get('common.share')}
+          position={Position.BOTTOM}
+          minimal
+        >
           <Button
             className={Classes.MINIMAL}
             icon={<Icon icon={'share'} iconSize={16} />}

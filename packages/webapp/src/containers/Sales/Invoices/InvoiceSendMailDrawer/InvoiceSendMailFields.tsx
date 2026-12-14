@@ -1,5 +1,6 @@
 import { Button, Intent } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
+import intl from 'react-intl-universal';
 import { SendMailViewFromAddressField } from '../../Estimates/SendMailViewDrawer/SendMailViewFromAddressField';
 import { SendMailViewMessageField } from '../../Estimates/SendMailViewDrawer/SendMailViewMessageField';
 import { SendMailViewToAddressField } from '../../Estimates/SendMailViewDrawer/SendMailViewToAddressField';
@@ -27,14 +28,14 @@ export function InvoiceSendMailFields() {
           ccMultiSelectProps={{ items }}
           bccMultiSelectProps={{ items }}
         />
-        <FFormGroup label={'Submit'} name={'subject'}>
+        <FFormGroup label={intl.get('submit')} name={'subject'}>
           <FInputGroup name={'subject'} large fastField />
         </FFormGroup>
 
         <SendMailViewMessageField argsOptions={argsOptions} />
 
         <Group>
-          <FCheckbox name={'attachPdf'} label={'Attach PDF'} />
+          <FCheckbox name={'attachPdf'} label={intl.get('common.attach_pdf')} />
         </Group>
       </Stack>
 
@@ -43,6 +44,7 @@ export function InvoiceSendMailFields() {
   );
 }
 
+/** Renders invoice send mail footer using the active interface language. */
 function InvoiceSendMailFooter() {
   const { isSubmitting } = useFormikContext();
   const { name } = useDrawerContext();
@@ -68,7 +70,7 @@ function InvoiceSendMailFooter() {
           onClick={handleClose}
           style={{ minWidth: '65px' }}
         >
-          Close
+          {intl.get('close')}
         </Button>
 
         <Button
@@ -77,7 +79,7 @@ function InvoiceSendMailFooter() {
           style={{ minWidth: '85px' }}
           type="submit"
         >
-          Send Mail
+          {intl.get('credit_note.action.send_mail')}
         </Button>
       </Group>
     </Group>
