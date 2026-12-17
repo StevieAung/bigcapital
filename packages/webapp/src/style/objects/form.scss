@@ -4,9 +4,9 @@
     position: fixed;
     bottom: 0;
     width: 100%;
-    background: #fff;
+    background: var(--color-dashboard-topbar-background);
     padding: 14px 18px;
-    border-top: 1px solid #ececec;
+    border-top: 1px solid var(--color-line);
 
     .has-mini-sidebar & {
       left: 50px;
@@ -14,13 +14,13 @@
   }
 }
 
-// Form form.
+// Form label.
 label.#{$ns}-label {
-  color: #353535;
-  font-weight: 400;
+  color: var(--color-text-primary);
+  font-weight: 500;
 
   .required {
-    color: red;
+    color: var(--color-danger);
   }
   .#{$ns}-form-group.#{$ns}-inline & {
     margin: 0 10px 0 0;
@@ -31,50 +31,51 @@ label.#{$ns}-label {
 // Form input.
 .#{$ns}-input {
   border: 1px solid var(--color-ui-input-border);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   height: 32px;
   line-height: 32px;
-  color: #333;
+  color: var(--color-text-primary);
+  background-color: var(--color-ui-input-background);
 
   &,
   .#{$ns}-dark & {
-    box-shadow: 0 0 0 transparent;
+    box-shadow: none;
+    background-color: var(--color-ui-input-background);
+    color: var(--color-text-primary);
   }
   &:focus,
   &.#{$ns}-active {
-    box-shadow: 0 0 0 1px #116cd0;
-    border-color: #116cd0;
+    box-shadow: 0 0 0 1px var(--color-ui-input-focus-border);
+    border-color: var(--color-ui-input-focus-border);
   }
 
   &.#{$ns}-disabled,
   &:disabled {
-    background: #e9ecef;
+    background: var(--color-ui-input-disabled-background);
   }
 
   &.#{$ns}-intent-danger {
-    box-shadow: 0 0 0 transparent;
-    border-color: #db3737;
+    box-shadow: none;
+    border-color: var(--color-danger);
 
     &:focus,
     &.#{$ns}-active {
-      box-shadow: 0 0 0 1px #db3737;
-      border-color: #db3737;
+      box-shadow: 0 0 0 1px var(--color-danger);
+      border-color: var(--color-danger);
     }
   }
 }
 
-.#{$ns}-input-group{
-
-  &.#{$ns}-intent-danger{
-    
-    .#{$ns}-input{
-      box-shadow: 0 0 0 transparent;
-      border-color: #db3737;
+.#{$ns}-input-group {
+  &.#{$ns}-intent-danger {
+    .#{$ns}-input {
+      box-shadow: none;
+      border-color: var(--color-danger);
 
       &:focus,
       &.#{$ns}-active {
-        box-shadow: 0 0 0 1px #db3737;
-        border-color: #db3737;
+        box-shadow: 0 0 0 1px var(--color-danger);
+        border-color: var(--color-danger);
       }
     }
   }
@@ -124,8 +125,8 @@ label.#{$ns}-label {
   }
   
   &:focus {
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    border-color: #80bdff;
+    box-shadow: 0 0 0 1px var(--color-ui-input-focus-border);
+    border-color: var(--color-ui-input-focus-border);
   }
 }
 
@@ -200,35 +201,33 @@ label.#{$ns}-label {
 }
 
 .form-group--select-list {
-
   .form-group--select-list.#{$ns}-intent-danger & {
     & {
-      border-color: #db3737;
+      border-color: var(--color-danger);
     }
   }
 
   .#{$ns}-button {
-    color: #8d8d8d;
+    color: var(--color-muted-text);
     position: relative;
     padding-right: 25px;
     justify-content: start;
 
-    &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal) {
-
+    &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
       &,
       &:hover {
         outline: none;
-        box-shadow: 0 0 0 transparent;
-        border: 1px solid #ced4da;
+        box-shadow: none;
+        border: 1px solid var(--color-ui-input-border);
 
         &:not(:disabled) {
-          background: #fff;
+          background: var(--color-ui-input-background);
         }
       }
 
       &:focus {
-        box-shadow: 0 0 0 1px #116cd0;
-        border-color: #116cd0;
+        box-shadow: 0 0 0 1px var(--color-ui-input-focus-border);
+        border-color: var(--color-ui-input-focus-border);
       }
     }
   }
@@ -238,12 +237,10 @@ label.#{$ns}-label {
   }
 
   .#{$ns}-popover-target.#{$ns}-popover-open {
-
     .#{$ns}-button {
-
-      &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal):not(:disabled),
-      &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal):hover:not(:disabled) {
-        background-color: #fafafa;
+      &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal):not(:disabled),
+      &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal):hover:not(:disabled) {
+        background-color: var(--color-ui-menu-select-item-hover-background);
       }
     }
   }
@@ -255,20 +252,20 @@ label.#{$ns}-label {
       left: 0;
       margin: 7px;
 
-      +.#{$ns}-button-text {
+      + .#{$ns}-button-text {
         padding-left: 20px;
       }
     }
 
     .#{$ns}-button {
       padding-left: 10px;
-      color: #333;
+      color: var(--color-text-primary);
     }
   }
 
   &.#{$ns}-intent-danger {
     .#{$ns}-button:not(.#{$ns}-minimal) {
-      border-color: #db3737;
+      border-color: var(--color-danger);
     }
   }
 }
@@ -320,6 +317,17 @@ label.#{$ns}-label {
   }
 }
 
-.#{$ns}-control.#{$ns}-checkbox .#{$ns}-control-indicator{
-  border-color: #666;
+.#{$ns}-control.#{$ns}-checkbox {
+  .#{$ns}-control-indicator {
+    border-color: var(--color-line);
+    border-radius: var(--radius-xs);
+  }
+
+  input:checked ~ .#{$ns}-control-indicator,
+  input:indeterminate ~ .#{$ns}-control-indicator {
+    background-color: var(--color-lime);
+    background-image: none;
+    box-shadow: inset 0 0 0 1px var(--color-lime);
+    color: var(--color-primary-ink);
+  }
 }

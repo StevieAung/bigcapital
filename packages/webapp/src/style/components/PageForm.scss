@@ -4,21 +4,13 @@
 //   > .page-form__content
 //   > .page-form__floating-actions
 .page-form {
-  --color-page-form-header-background: #fff;
-  --color-page-form-header-border: #d2dce2;
-  
-  --color-page-form-floating-actions-background: #fff;
-  --color-page-form-floating-actions-border: rgb(210, 221, 226);
-  --color-page-form-floating-actions-shadow: rgba(0, 0, 0, 0.05);
+  --color-page-form-header-background: var(--color-dashboard-topbar-background);
+  --color-page-form-header-border: var(--color-line);
 
-  .#{$ns}-dark & {
-    --color-page-form-header-background: var(--color-dark-gray1);
-    --color-page-form-header-border: rgba(255, 255, 255, 0.1);
-    
-    --color-page-form-floating-actions-background: var(--color-dark-gray1);
-    --color-page-form-floating-actions-border: var(--color-dark-gray4);
-    --color-page-form-floating-actions-shadow: vargba(0, 0, 0, 0.05);
-  }  
+  --color-page-form-floating-actions-background: var(--color-dashboard-topbar-background);
+  --color-page-form-floating-actions-border: var(--color-line);
+  --color-page-form-floating-actions-shadow: transparent;
+
   $self: '.page-form';
   padding-bottom: 20px;
 
@@ -29,7 +21,7 @@
     padding: 14px 18px;
     background: var(--color-page-form-floating-actions-background);
     border-top: 1px solid var(--color-page-form-floating-actions-border);
-    box-shadow: 0px -1px 4px 0px var(--color-page-form-floating-actions-shadow);
+    box-shadow: none;
 
     .#{$ns}-button-group{
       

@@ -1,7 +1,9 @@
-import { Button, Classes } from '@blueprintjs/core';
+import { Button, Classes, Position, Tooltip } from '@blueprintjs/core';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { Icon, FormattedMessage as T } from '@/components';
 import { useGetUniversalSearchTypeOptions } from '@/containers/UniversalSearch/utils';
+import { toggleDarkMode, useIsDarkMode } from '@/hooks/useDarkMode';
 
 export function DashboardTopbarSubscriptionMessage() {
   return (
@@ -60,5 +62,27 @@ export function DashboardQuickSearchButton(
       text={<T id={'quick_find'} />}
       {...rest}
     />
+  );
+}
+
+/**
+ * Dashboard light/dark mode toggle button.
+ */
+export function DashboardThemeToggleButton() {
+  const isDarkMode = useIsDarkMode();
+  const label = isDarkMode
+    ? intl.get('switch_to_light_mode').d('Switch to light mode')
+    : intl.get('switch_to_dark_mode').d('Switch to dark mode');
+
+  return (
+    <Tooltip content={label} position={Position.BOTTOM}>
+      <Button
+        className={Classes.MINIMAL}
+        icon={isDarkMode ? 'flash' : 'moon'}
+        aria-label={label}
+        data-testId="dashboard-theme-toggle"
+        onClick={toggleDarkMode}
+      />
+    </Tooltip>
   );
 }

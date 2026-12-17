@@ -17,6 +17,7 @@ import { useHistory } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
   DashboardQuickSearchButton,
+  DashboardThemeToggleButton,
 } from './_components';
 import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
@@ -130,6 +131,7 @@ function DashboardTopbar({
       <div className="dashboard__topbar-right">
         <Navbar className="dashboard__topbar-navbar">
           <NavbarGroup>
+            <DashboardThemeToggleButton />
             <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
             <QuickNewDropdown />
             <Tooltip

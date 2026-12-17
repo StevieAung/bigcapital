@@ -1,9 +1,9 @@
 .card {
-  --expenses-line: #8951a8;
+  --expenses-line: #8e591b;
 }
 
 :global(.bp6-dark) .card {
-  --expenses-line: #c79ae0;
+  --expenses-line: #c0f0fb;
 }
 
 .totals {

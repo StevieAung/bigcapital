@@ -2,6 +2,15 @@ import { css } from '@emotion/css';
 import { useState, useEffect } from 'react';
 import { NS } from '@/constants/classes';
 
+/**
+ * Toggles the dark mode class on the document root and body elements.
+ */
+export const toggleDarkMode = () => {
+  const dark = !document.body.classList.contains(`${NS}-dark`);
+  document.documentElement.classList.toggle(`${NS}-dark`, dark);
+  document.body.classList.toggle(`${NS}-dark`, dark);
+};
+
 export const useIsDarkMode = () => {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     // Check initial state on mount

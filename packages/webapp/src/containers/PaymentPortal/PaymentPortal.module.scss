@@ -1,8 +1,8 @@
 @import '@/style/_common';
 
 :root {
-  --payment-page-background-color: #fff;
-  --payment-page-primary-button: #0052cc;
+  --payment-page-background-color: #efefe9;
+  --payment-page-primary-button: #8cff8a;
 }
 
 .rootBodyPage {
@@ -10,11 +10,12 @@
 }
 
 .root {
-  border-radius: 10px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  border: 1px solid #d0d3cc;
+  box-shadow: none;
   width: 600px;
-  color: #222;
-  background-color: #fff;
+  color: #111111;
+  background-color: #ffffff;
 }
 
 .companyLogoWrap {

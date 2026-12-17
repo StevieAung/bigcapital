@@ -9,7 +9,7 @@
     var(--homepage-card-padding)
   );
   border: 1px solid var(--homepage-border);
-  border-radius: 5px;
+  border-radius: 4px;
   background-color: var(--homepage-card);
 }
 
@@ -24,8 +24,10 @@
   gap: 8px;
   margin: 0;
   color: var(--homepage-text);
+  font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 24px;
 }
 
@@ -65,7 +67,10 @@
 .amount {
   margin: 0;
   color: var(--homepage-text);
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 28px;
 }

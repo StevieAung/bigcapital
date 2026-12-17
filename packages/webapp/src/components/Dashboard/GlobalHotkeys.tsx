@@ -5,22 +5,16 @@ import { useHistory } from 'react-router-dom';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
-import { NS } from '@/constants/classes';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
+import { toggleDarkMode } from '@/hooks/useDarkMode';
 import { getDashboardRoutes } from '@/routes/dashboard';
 
 interface GlobalHotkeyRoute {
   path: string;
   hotkey?: string;
 }
-
-const handleToggleDarkMode = () => {
-  const dark = !document.body.classList.contains(`${NS}-dark`);
-  document.documentElement.classList.toggle(`${NS}-dark`, dark);
-  document.body.classList.toggle(`${NS}-dark`, dark);
-};
 
 type GlobalHotkeysProps = Pick<
   WithDashboardActionsProps,
@@ -76,7 +70,7 @@ function GlobalHotkeys({
     }, 0);
   });
   useHotkeys('shift+h', () => {
-    handleToggleDarkMode();
+    toggleDarkMode();
   });
 
   return <div></div>;

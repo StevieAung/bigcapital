@@ -108,14 +108,16 @@ body.hide-scrollbar .Pane2 {
 }
 
 .#{$ns}-progress-bar.#{$ns}-intent-primary .#{$ns}-progress-meter {
-  background-color: #0066ff;
+  background-color: var(--color-lime);
 }
 
 .#{$ns}-card,
 .#{$ns}-card.#{$ns}-dark,
 .#{$ns}-dark .#{$ns}-card {
-  box-shadow: 0 0 0;
-  border: 1px solid #383e47;
+  box-shadow: none;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-card-background);
 }
 
 .ReactVirtualized__Collection {}
@@ -198,8 +200,8 @@ body.hide-scrollbar .Pane2 {
 .ReactVirtualized__List {}
 
 .#{$ns}-drawer {
-  box-shadow: 0 0 0;
-  background-color: #fbfbfb;
+  box-shadow: none;
+  background-color: var(--color-drawer-insider-background);
 
   .dashboard__loading-indicator {
     margin: auto;
@@ -220,8 +222,70 @@ html[lang^='ar'] {
 }
 
 .#{$ns}-popover {
-  box-shadow: 0 0 0 1px rgba(16, 22, 26, 0.02), 0 2px 4px rgba(16, 22, 26, 0.1),
-    0 8px 24px rgba(16, 22, 26, 0.1);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--color-line);
+
+  .#{$ns}-popover-content {
+    background-color: var(--color-popover-background);
+    border-radius: var(--radius-sm);
+  }
+
+  .#{$ns}-popover-arrow {
+    display: none;
+  }
+}
+
+.#{$ns}-datepicker {
+  background-color: var(--color-popover-background);
+  border-radius: var(--radius-sm);
+
+  .DayPicker-Day--selected {
+    background-color: var(--color-lime) !important;
+    color: var(--color-primary-ink) !important;
+    font-weight: 600;
+  }
+}
+
+.#{$ns}-tag {
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+
+  &.#{$ns}-intent-primary {
+    background-color: var(--color-lime);
+    color: var(--color-primary-ink);
+  }
+
+  &.#{$ns}-intent-success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+  }
+
+  &.#{$ns}-intent-warning {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning-text);
+  }
+
+  &.#{$ns}-intent-danger {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger-text);
+  }
+}
+
+a {
+  color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.#{$ns}-dark a {
+  color: var(--color-lime);
+
+  &:hover {
+    color: var(--color-lime-hover);
+  }
 }
 
 .#{$ns}-tooltip .#{$ns}-popover-arrow:before {
@@ -271,11 +335,13 @@ html[lang^='ar'] {
 }
 
 .big-number {
+  font-family: var(--font-display);
   font-size: 28px;
-  color: #c06361;
-  margin: 6px 0;
-  font-weight: 600;
-  margin-bottom: 0;
+  color: var(--color-text-strong);
+  margin: 6px 0 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .align-right {

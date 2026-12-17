@@ -76,7 +76,8 @@
   }
   .register-org-button {
     .#{$ns}-button {
-      background-color: #0052cc;
+      background-color: var(--color-lime);
+      color: var(--color-primary-ink);
       width: 174px;
       min-height: 40px;
     }

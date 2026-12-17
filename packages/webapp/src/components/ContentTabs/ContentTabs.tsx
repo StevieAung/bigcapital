@@ -15,7 +15,7 @@ const ContentTabItemRoot = styled.button<ContentTabItemRootProps>`
   background: var(--color-card-background);
   border: 1px solid var(--color-content-tab-border);
   color: var(--color-content-tab-text);
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   padding: 11px;
   text-align: left;
   cursor: pointer;
@@ -31,10 +31,9 @@ const ContentTabItemRoot = styled.button<ContentTabItemRootProps>`
     `
       border-color: var(--color-content-tab-active-border);
       color: var(--color-content-tab-active-text);
-      box-shadow: 0 0 0 0.25px #1552c8;
 
       ${ContentTabTitle} {
-        font-weight: 500;
+        font-weight: 600;
       }
       ${ContentTabDesc} {
       }

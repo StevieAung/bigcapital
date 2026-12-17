@@ -5,13 +5,13 @@
     margin-bottom: 0;
   }
   .table {
-    border: 1px solid #d2dce2;
+    border: 1px solid var(--color-line);
     border-left: transparent;
-    background-color: #FFF;
+    background-color: var(--color-card-background);
 
     .th,
     .td {
-      border-left: 1px solid #e2e2e2;
+      border-left: 1px solid var(--color-line-soft);
 
       &.index {
         text-align: center;
@@ -22,17 +22,20 @@
         }
       }
       &:first-child {
-        border-left: 1px solid #d2dce2;
+        border-left: 1px solid var(--color-line);
       }
     }
 
     .thead {
       .tr .th {
         padding: 10px 10px;
-        background-color: #f0f2f8;
-        font-size: 14px;
-        color: #415060;
-        border-bottom: 1px solid #d2dce2;
+        background-color: var(--color-datatable-head-background);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-datatable-head-text);
+        border-bottom: 1px solid var(--color-datatable-head-border);
 
         &.index > div {
           width: 100%;
@@ -44,12 +47,12 @@
       .tr .td {
         padding: 4px;
         border-bottom: 0;
-        border-top: 1px solid #d8d8d8;
+        border-top: 1px solid var(--color-datatable-cell-border);
         min-height: 40px;
 
         &.index {
-          background-color: #f0f2f8;
-          color: #718294;
+          background-color: var(--color-datatable-head-background);
+          color: var(--color-muted-text);
 
           > span {
             margin-top: auto;
@@ -73,17 +76,17 @@
       .tr {
         .#{$ns}-form-group:not(.#{$ns}-intent-danger) .#{$ns}-input,
         .form-group--select-list .#{$ns}-button {
-          border-color: #ffffff;
-          color: #222;
-          border-radius: 3px;
+          border-color: transparent;
+          color: var(--color-text-primary);
+          border-radius: var(--radius-xs);
         }
         .#{$ns}-form-group:not(.#{$ns}-intent-danger) .#{$ns}-input {
-          border-radius: 2px;
+          border-radius: var(--radius-xs);
           padding-left: 4px;
           padding-right: 4px;
 
           &:focus {
-            box-shadow: 0 0 0 2px #116cd0;
+            box-shadow: 0 0 0 1px var(--color-ui-input-focus-border);
           }
         }
         .form-group--select-list .#{$ns}-button {

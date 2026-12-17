@@ -129,6 +129,6 @@ const PaymentOptionsButton = styled(Button)`
   margin-left: 4px;
 
   &.${NS}-minimal.${NS}-intent-primary {
-    color: #0052cc;
+    color: var(--color-primary);
   }
 `;

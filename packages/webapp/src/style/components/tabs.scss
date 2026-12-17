@@ -1,8 +1,15 @@
 // Tabs component.
-.#{$ns}-tab-indicator-wrapper .#{$ns}-tab-indicator{
+.#{$ns}-tab-indicator-wrapper .#{$ns}-tab-indicator {
   height: 2px;
+  background-color: var(--color-primary);
 }
-.#{$ns}-large > .#{$ns}-tab{
+
+.#{$ns}-tab[aria-selected='true'] {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.#{$ns}-large > .#{$ns}-tab {
   line-height: 50px;
   font-size: 15px;
 }

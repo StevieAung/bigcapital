@@ -12,10 +12,10 @@ export function AuthenticationLoadingOverlay() {
 }
 
 const AuthOverlayRoot = styled.div`
-  --x-color-background: rgba(252, 253, 255, 0.5);
+  --x-color-background: rgba(239, 239, 233, 0.72);
 
   .${NS}-dark & {
-    --x-color-background: rgba(37, 42, 49, 0.6);
+    --x-color-background: rgba(5, 5, 5, 0.72);
   }
   position: absolute;
   top: 0;
@@ -31,31 +31,24 @@ export const AuthInsiderContent = styled.div`
   position: relative;
 `;
 export const AuthInsiderCard = styled.div<{ textAlign?: string }>`
-  --x-color-background: #fff;
-  --x-color-border: #d5d5d5;
-
-  .${NS}-dark & {
-    --x-color-background: var(--color-dark-gray2);
-    --x-color-border: rgba(255, 255, 255, 0.1);
-  }
-  border: 1px solid var(--x-color-border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--color-card-border);
+  box-shadow: none;
   padding: 26px 22px;
-  background: var(--x-color-background);
-  border-radius: 3px;
+  background: var(--color-card-background);
+  border-radius: var(--radius-sm);
   text-align: ${({ textAlign }) => textAlign || 'inherit'};
 `;
 
 export const AuthInsiderCopyright = styled.div`
   text-align: center;
   font-size: 12px;
-  color: #666;
+  color: var(--color-muted-text);
   margin-top: 1.2rem;
 
   .${NS}-icon-bigcapital {
     svg {
       path {
-        fill: #a3a3a3;
+        fill: var(--color-muted-text);
       }
     }
   }
@@ -71,33 +64,19 @@ export const AuthFooterLinks = styled.div`
 `;
 
 export const AuthFooterLink = styled.p`
-  --x-color-text: #666;
-
-  .${NS}-dark & {
-    --x-color-text: rgba(255, 255, 255, 0.75);
-  }
-  color: var(--x-color-text);
+  color: var(--color-muted-text);
   margin: 0;
 `;
 
 export const AuthSubmitButton = styled(Button)`
   margin-top: 20px;
-
-  &.${NS}-intent-primary {
-    // background-color: #0052cc;
-
-    &:disabled,
-    &.${NS}-disabled {
-      // background-color: rgba(0, 82, 204, 0.4);
-    }
-  }
 `;
 
 export const AuthDivider = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #8a8a8a;
+  color: var(--color-muted-text);
   font-size: 12px;
 
   &::before,
@@ -105,15 +84,6 @@ export const AuthDivider = styled.div`
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(0, 0, 0, 0.12);
-  }
-
-  .${NS}-dark & {
-    color: rgba(255, 255, 255, 0.55);
-
-    &::before,
-    &::after {
-      background: rgba(255, 255, 255, 0.15);
-    }
+    background: var(--color-line);
   }
 `;

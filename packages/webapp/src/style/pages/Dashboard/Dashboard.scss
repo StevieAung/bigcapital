@@ -77,20 +77,21 @@ $dashboard-views-bar-height: 44px;
       }
 
       .#{$ns}-navbar-group {
-          height: auto;
+        height: auto;
+        gap: 6px;
       }
       .#{$ns}-button {
-        color: #1552c8;
-        font-weight: 5000;
+        color: var(--color-dashboard-navbar-item-text);
+        font-weight: 500;
         font-size: 14px;
 
         &:hover,
         &:focus {
-          background-color: rgba(178, 220, 253, 0.15);
+          background-color: var(--color-dashboard-navbar-item-hover-background);
         }
 
         .#{$ns}-icon {
-          color: #1552c8;
+          color: var(--color-dashboard-navbar-item-icon);
         }
       }
 
@@ -100,7 +101,7 @@ $dashboard-views-bar-height: 44px;
 
       .form-group-quick-new-downDrop {
         .#{$ns}-popover-target .#{$ns}-button {
-          color: #1552c8;
+          color: var(--color-dashboard-navbar-item-text);
         }
 
         .#{$ns}-button::after {
@@ -117,21 +118,32 @@ $dashboard-views-bar-height: 44px;
       .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
         padding: 0;
         background-size: contain;
-        border-radius: 50%;
+        border-radius: var(--radius-full);
         height: 32px;
         width: 32px;
 
         .user-text {
+          font-family: var(--font-display);
           font-size: 12px;
-          color: #fff;
+          font-weight: 700;
+          color: var(--color-lime);
+
+          .#{$ns}-dark & {
+            color: var(--color-primary-ink);
+          }
         }
 
         &,
         &:hover,
         &:focus {
-          background-color: #cb20e5;
-          border: 0;
+          background-color: #111111;
+          border: 1px solid var(--color-line);
           box-shadow: none;
+
+          .#{$ns}-dark & {
+            background-color: var(--color-lime);
+            border-color: var(--color-lime);
+          }
         }
       }
     }
@@ -197,7 +209,7 @@ $dashboard-views-bar-height: 44px;
   }
 
   &__actions-bar {
-    border-bottom: 2px solid var(--color-dashboard-actionsbar-border);
+    border-bottom: 1px solid var(--color-dashboard-actionsbar-border);
 
     .#{$ns}-navbar-divider {
       border-left-color: var(--color-dashboard-actionsbar-divider);
@@ -252,54 +264,54 @@ $dashboard-views-bar-height: 44px;
         }
 
         &.#{$ns}-minimal.#{$ns}-intent-danger {
-          color: rgb(194, 48, 48);
+          color: var(--color-danger);
 
           &:not(.#{$ns}-disabled) &:hover,
           &:focus {
-            background: rgba(219, 55, 55, 0.1);
+            background: var(--color-danger-bg);
           }
           &.#{$ns}-disabled {
-            color: rgb(194, 48, 48, 0.6);
+            opacity: 0.5;
           }
         }
         &.#{$ns}-minimal.#{$ns}-intent-success {
-          color: #1c6e42;
+          color: var(--color-success-text);
 
           &:hover,
           &:focus {
-            background: rgba(35, 133, 81, 0.1);
-            color: #1c6e42;
+            background: var(--color-success-bg);
+            color: var(--color-success-text);
           }
         }
 
         &.#{$ns}-minimal.#{$ns}-intent-warning {
-          color: #cc7e25;
+          color: var(--color-warning-text);
         }
         &.#{$ns}-minimal.#{$ns}-intent-primary {
           &:hover,
           &:focus {
-            color: #223fc5;
-            background: rgba(34, 63, 197, 0.08);
+            color: var(--color-primary);
+            background: var(--color-dashboard-navbar-item-hover-background);
           }
         }
 
         &.button--blue-highlight {
-          background-color: #ebfaff;
+          background-color: var(--color-success-bg);
 
           &:hover,
           &:focus {
-            background-color: darken(#ebfaff, 2.5%);
+            opacity: 0.9;
           }
         }
 
         &.button--gray-highlight {
-          background-color: rgba(127, 189, 255, 0.1);
+          background-color: var(--color-dashboard-navbar-item-hover-background);
         }
       }
 
       .button--table-views {
         .#{$ns}-icon {
-          color: #1183da;
+          color: var(--color-primary);
         }
 
         .#{$ns}-button-text {
@@ -326,11 +338,11 @@ $dashboard-views-bar-height: 44px;
         }
 
         input ~ .#{$ns}-control-indicator {
-          background: rgba(167, 182, 194, 0.55);
+          background: var(--color-line);
         }
 
         input:checked ~ .#{$ns}-control-indicator {
-          background: #0069ff;
+          background: var(--color-lime);
         }
       }
     }
@@ -348,9 +360,11 @@ $dashboard-views-bar-height: 44px;
     margin-left: 2px;
 
     h1 {
+      font-family: var(--font-display);
       font-size: 22px;
       color: var(--color-dashboard-topbar-title-text);
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 0;
     }
 
@@ -546,8 +560,12 @@ $dashboard-views-bar-height: 44px;
         flex-direction: column;
         justify-content: center;
         height: 36px;
-        color: var(--color-light-gray1);
-        box-shadow: inset -1px 0 rgba(255, 255, 255, 0.1);
+        color: var(--color-datatable-head-text);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        box-shadow: inset -1px 0 var(--color-datatable-head-border);
       }
 
       .#{$ns}-table-quadrant {
@@ -636,6 +654,7 @@ $dashboard-views-bar-height: 44px;
 
   &__card {
     border: 1px solid var(--color-dashboard-card-border);
+    border-radius: var(--radius-sm);
     background: var(--color-dashboard-card-background);
 
     &--page {
@@ -674,7 +693,7 @@ $dashboard-views-bar-height: 44px;
   user-select: none;
 
   .#{$ns}-tab {
-    color: #646a7d;
+    color: var(--color-muted-text);
     font-size: 14px;
     line-height: $dashboard-views-bar-height - 2px;
     font-weight: 400;
@@ -685,7 +704,7 @@ $dashboard-views-bar-height: 44px;
     padding-top: 2px;
 
     &[aria-selected='true'] {
-      color: #0052cc;
+      color: var(--color-primary);
       font-weight: 600;
     }
   }
@@ -719,8 +738,8 @@ $dashboard-views-bar-height: 44px;
 }
 
 .navbar--dashboard-views {
-  box-shadow: 0 0 0;
-  border-bottom: 1px solid #d2dce2;
+  box-shadow: none;
+  border-bottom: 1px solid var(--color-line);
   height: $dashboard-views-bar-height;
   padding: 0 20px;
 
@@ -729,13 +748,13 @@ $dashboard-views-bar-height: 44px;
   }
 
   .#{$ns}-tab[aria-selected='true'] {
-    box-shadow: inset 0 -2px 0 #0052cc;
+    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
 
   .#{$ns}-button {
     &:hover {
-      background: rgba(167, 182, 194, 0.12);
-      color: #32304a;
+      background: var(--color-dashboard-navbar-item-hover-background);
+      color: var(--color-dashboard-navbar-item-hover-text);
     }
   }
 }
@@ -747,12 +766,10 @@ $dashboard-views-bar-height: 44px;
   top: 20vh;
   left: calc(50% - 250px);
   z-index: 21;
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px rgba(16, 22, 26, 0.1),
-    0 4px 8px rgba(16, 22, 26, 0.2),
-    0 18px 46px 6px rgba(16, 22, 26, 0.2);
-  background-color: #fff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  box-shadow: none;
+  background-color: var(--color-card-background);
   width: 600px;
 
   .#{$ns}-input {

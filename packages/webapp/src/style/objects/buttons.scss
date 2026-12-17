@@ -1,43 +1,205 @@
 @import '@/style/_common';
-.#{$ns}-button {
-  --color-button-color: #555;
 
-  .#{$ns}-dark & {
-    --color-button-color: var(--color-light-gray3);
-  }
+.#{$ns}-button {
+  --color-button-color: var(--color-text-primary);
+  --color-button-bg: var(--color-card-background);
+  --color-button-bg-hover: var(--color-ui-menu-select-item-hover-background);
+  --color-button-border: var(--color-line);
+
   min-width: 32px;
   min-height: 32px;
   padding-left: 12px;
   padding-right: 12px;
+  border-radius: var(--radius-xs);
+  font-weight: 500;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease,
+    opacity 0.12s ease;
 
   &.#{$ns}-outlined {
-    .#{$ns}-dark & {
-      border-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--color-line);
+    color: var(--color-text-primary);
+
+    &:hover {
+      background-color: var(--color-button-bg-hover);
     }
   }
 }
 
 .#{$ns}-button:not([class*='#{$ns}-intent-']) {
-  color: #33304a;
+  color: var(--color-button-color);
 }
 
 .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
   color: var(--color-button-color);
-  box-shadow: 0 0 0 transparent;
+  background-color: var(--color-button-bg);
+  background-image: none;
+  border: 1px solid var(--color-button-border);
+  box-shadow: none;
+
+  &:hover:not(:disabled):not(.#{$ns}-disabled) {
+    background-color: var(--color-button-bg-hover);
+    box-shadow: none;
+  }
+
+  &.#{$ns}-active,
+  &:active:not(:disabled):not(.#{$ns}-disabled) {
+    background-color: var(--color-lime);
+    border-color: var(--color-lime);
+    color: var(--color-primary-ink);
+    box-shadow: none;
+
+    .#{$ns}-icon {
+      color: var(--color-primary-ink);
+    }
+  }
 }
 
-.#{$ns}-button-group.#{$ns}-minimal .#{$ns}-button {
+.#{$ns}-dark .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
+  color: var(--color-text-primary);
+  background-color: #151515;
+  background-image: none;
+  border: 1px solid var(--color-line);
+  box-shadow: none;
+
+  &:hover:not(:disabled):not(.#{$ns}-disabled) {
+    background-color: #1b1b1b;
+    color: #ffffff;
+    box-shadow: none;
+  }
+
+  &.#{$ns}-active,
+  &:active:not(:disabled):not(.#{$ns}-disabled) {
+    background-color: var(--color-lime);
+    border-color: var(--color-lime);
+    color: var(--color-primary-ink);
+    box-shadow: none;
+
+    .#{$ns}-icon {
+      color: var(--color-primary-ink);
+    }
+  }
+}
+
+.#{$ns}-button.#{$ns}-minimal {
   background-color: transparent;
+  border-radius: var(--radius-xs);
+
+  &:hover:not(:disabled):not(.#{$ns}-disabled) {
+    background-color: var(--color-button-bg-hover);
+  }
+
+  &.#{$ns}-active {
+    background-color: var(--color-lime);
+    color: var(--color-primary-ink);
+
+    .#{$ns}-icon {
+      color: var(--color-primary-ink);
+    }
+  }
+}
+
+.#{$ns}-button-group {
+  // Keep compact choice controls unframed with clean spacing between buttons.
+  &:not(.#{$ns}-vertical) {
+    gap: 4px;
+  }
+
+  .#{$ns}-button {
+    border-radius: var(--radius-xs) !important;
+  }
+
+  &.#{$ns}-minimal .#{$ns}-button {
+    background-color: transparent;
+  }
 }
 
 .#{$ns}-button {
   &.#{$ns}-intent-primary,
-  &.#{$ns}-intent-success,
+  .#{$ns}-dark &.#{$ns}-intent-primary {
+    background-color: var(--color-lime);
+    background-image: none;
+    border: 1px solid var(--color-lime);
+    color: var(--color-primary-ink);
+    font-weight: 600;
+    box-shadow: none;
+
+    .#{$ns}-icon {
+      color: var(--color-primary-ink);
+    }
+
+    &:hover:not(:disabled):not(.#{$ns}-disabled) {
+      background-color: var(--color-lime-hover);
+      border-color: var(--color-lime-hover);
+      color: var(--color-primary-ink);
+      box-shadow: none;
+    }
+
+    &:active:not(:disabled):not(.#{$ns}-disabled),
+    &.#{$ns}-active {
+      background-color: var(--color-lime);
+      color: var(--color-primary-ink);
+      box-shadow: none;
+    }
+
+    &:disabled,
+    &.#{$ns}-disabled {
+      background-color: var(--color-lime);
+      border-color: var(--color-lime);
+      color: var(--color-primary-ink);
+      opacity: 0.45;
+    }
+
+    &.#{$ns}-minimal {
+      background-color: transparent;
+      border-color: transparent;
+      color: var(--color-primary);
+
+      .#{$ns}-icon {
+        color: var(--color-primary);
+      }
+
+      &:hover:not(:disabled):not(.#{$ns}-disabled) {
+        background-color: var(--color-button-bg-hover);
+      }
+    }
+  }
+
   &.#{$ns}-intent-danger,
+  .#{$ns}-dark &.#{$ns}-intent-danger {
+    background-color: var(--color-danger);
+    background-image: none;
+    border: 1px solid var(--color-danger);
+    color: #ffffff;
+    box-shadow: none;
+
+    &:hover:not(:disabled):not(.#{$ns}-disabled) {
+      opacity: 0.9;
+      box-shadow: none;
+    }
+
+    &.#{$ns}-minimal {
+      background-color: transparent;
+      border-color: transparent;
+      color: var(--color-danger);
+
+      .#{$ns}-icon {
+        color: var(--color-danger);
+      }
+
+      &:hover:not(:disabled):not(.#{$ns}-disabled) {
+        background-color: var(--color-danger-bg);
+      }
+    }
+  }
+
+  &.#{$ns}-intent-success,
   &.#{$ns}-intent-warning {
     &,
     &:hover {
-      box-shadow: 0 0 0 transparent;
+      box-shadow: none;
     }
   }
 }

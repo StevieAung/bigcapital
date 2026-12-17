@@ -1,4 +1,9 @@
 @import '@/style/_common';
+
 .#{$ns}-toast {
   box-shadow: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: #111111;
+  color: #f7f7f2;
 }

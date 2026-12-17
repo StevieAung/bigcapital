@@ -1,23 +1,23 @@
 .root {
   --homepage-background: var(--color-dashboard-insider-background);
   --homepage-card: var(--color-dashboard-card-background);
-  --homepage-text: #252c36;
-  --homepage-muted: #5f6b7c;
-  --homepage-caption: #606b79;
-  --homepage-border: #d5dce4;
-  --homepage-divider: #dce2e9;
-  --homepage-chart-grid: #e9edf2;
-  --homepage-accent: #255ea5;
-  --homepage-warning: #9b501d;
-  --homepage-warning-marker: #cd4246;
-  --homepage-connected: #15834b;
-  --homepage-chart-line: #406faa;
-  --homepage-cash-fill: #e7effa;
-  --homepage-previous-period: #7b8897;
-  --homepage-current-bar: #6594cd;
-  --homepage-overdue-bar: #ad7e5b;
-  --homepage-balance-track: #ced6e0;
-  --homepage-balance-overdue: #6496d3;
+  --homepage-text: #111111;
+  --homepage-muted: #5a6059;
+  --homepage-caption: #777d76;
+  --homepage-border: #d0d3cc;
+  --homepage-divider: #e2e4de;
+  --homepage-chart-grid: #e6e8e2;
+  --homepage-accent: #111111;
+  --homepage-warning: #8e591b;
+  --homepage-warning-marker: #ff5a5f;
+  --homepage-connected: #23643b;
+  --homepage-chart-line: #111111;
+  --homepage-cash-fill: rgba(140, 255, 138, 0.28);
+  --homepage-previous-period: #c6cbc4;
+  --homepage-current-bar: #111111;
+  --homepage-overdue-bar: #8e591b;
+  --homepage-balance-track: #e2e4de;
+  --homepage-balance-overdue: #ff5a5f;
 
   flex: 1 0 auto;
   min-inline-size: 0;
@@ -28,25 +28,25 @@
 }
 
 :global(.bp6-dark) .root {
-  --homepage-background: #1b2129;
-  --homepage-card: var(--homepage-background);
-  --homepage-text: #f4f6f8;
-  --homepage-muted: #a2acb9;
-  --homepage-caption: #929aa5;
-  --homepage-border: #3d4249;
-  --homepage-divider: #383f49;
-  --homepage-chart-grid: #2a3038;
-  --homepage-accent: #add2ff;
-  --homepage-warning: #e2a277;
-  --homepage-warning-marker: #e76a7c;
-  --homepage-connected: #35ca67;
-  --homepage-chart-line: #7fa1d2;
-  --homepage-cash-fill: #293340;
-  --homepage-previous-period: #7b8897;
-  --homepage-current-bar: #80abdf;
-  --homepage-overdue-bar: #836451;
-  --homepage-balance-track: #44505f;
-  --homepage-balance-overdue: var(--homepage-accent);
+  --homepage-background: #050505;
+  --homepage-card: #151515;
+  --homepage-text: #f7f7f2;
+  --homepage-muted: rgba(247, 247, 242, 0.62);
+  --homepage-caption: rgba(247, 247, 242, 0.45);
+  --homepage-border: rgba(255, 255, 255, 0.16);
+  --homepage-divider: rgba(255, 255, 255, 0.09);
+  --homepage-chart-grid: rgba(255, 255, 255, 0.08);
+  --homepage-accent: #8cff8a;
+  --homepage-warning: #f7c97e;
+  --homepage-warning-marker: #ff5a5f;
+  --homepage-connected: #8cff8a;
+  --homepage-chart-line: #8cff8a;
+  --homepage-cash-fill: rgba(140, 255, 138, 0.16);
+  --homepage-previous-period: #3a3a3a;
+  --homepage-current-bar: #8cff8a;
+  --homepage-overdue-bar: #ff5a5f;
+  --homepage-balance-track: #2a2a2a;
+  --homepage-balance-overdue: #ff5a5f;
 }
 
 .toolbar {

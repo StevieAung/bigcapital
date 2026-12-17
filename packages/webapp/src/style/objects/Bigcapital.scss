@@ -1,10 +1,10 @@
 [data-icon='bigcapital'] {
   path {
-    fill: #004dd0;
+    fill: var(--color-text-strong);
   }
   .path-1,
   .path-13 {
-    fill: #2d95fd;
+    fill: var(--color-lime);
   }
 }
 
@@ -13,7 +13,7 @@
     path,
     .path-13,
     .path-1 {
-      fill: #fff;
+      fill: #ffffff;
     }
   }
 }

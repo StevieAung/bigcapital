@@ -64,9 +64,9 @@
               border-color: var(--color-dark-gray5);
             }
 
-            &:focus{
-              box-shadow: 0 0 0 1px #116cd0;
-              border-color: #116cd0;
+            &:focus {
+              box-shadow: 0 0 0 1px var(--color-ui-input-focus-border);
+              border-color: var(--color-ui-input-focus-border);
             }
           }
         }

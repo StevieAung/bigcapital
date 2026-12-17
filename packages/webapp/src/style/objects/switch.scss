@@ -1,9 +1,19 @@
 @import '@/style/_common';
+
 .#{$ns}-control.#{$ns}-switch {
   .#{$ns}-control-indicator {
+    background: var(--color-line);
 
     &:before {
       box-shadow: none;
+    }
+  }
+
+  input:checked ~ .#{$ns}-control-indicator {
+    background: var(--color-lime);
+
+    &:before {
+      background: var(--color-primary-ink);
     }
   }
 }

@@ -1,19 +1,25 @@
 @import '../../_base.scss';
 
 // Dialog
-.#{$ns}-dialog{
-  background: #fff;
+.#{$ns}-dialog {
+  background: var(--color-card-background);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
 
-  &-header{
-    background: #ebf1f5;
+  &-header {
+    background: var(--color-dashboard-topbar-background);
+    border-bottom: 1px solid var(--color-line-soft);
+    box-shadow: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 
-  &-body{
-    &.is-loading{
-      .#{$ns}-spinner{
+  &-body {
+    &.is-loading {
+      .#{$ns}-spinner {
         padding-top: 10px;
         margin-bottom: -10px;
-      } 
+      }
     }
   }
 }

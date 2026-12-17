@@ -4,12 +4,14 @@
   
 
   .#{$ns}-drawer-header {
-    margin-bottom: 2px;
+    margin-bottom: 0;
     background-color: var(--color-drawer-header-background);
-    box-shadow: 0 1px 0 var(--color-drawer-header-border);
+    border-bottom: 1px solid var(--color-drawer-header-border);
+    box-shadow: none;
 
     .#{$ns}-heading {
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-weight: 700;
     }
     .#{$ns}-heading,
     .#{$ns}-icon {
