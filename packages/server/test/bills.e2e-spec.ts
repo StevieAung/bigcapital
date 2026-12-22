@@ -1,5 +1,6 @@
 import request = require('supertest');
 import { faker } from '@faker-js/faker';
+import { omit } from 'lodash';
 import { app, AuthorizationHeader, orgainzationId } from './init-app-test';
 import { authHeaders, createVendor, getBaseCurrency } from './_utils/gl';
 import { getTenantDb, post } from './_utils/reconciliation';
@@ -66,6 +67,37 @@ describe('Bills (e2e)', () => {
       .set('Authorization', AuthorizationHeader)
       .send(createBillRequest())
       .expect(201);
+  });
+
+  // undefined leaves the key out of the JSON body; null is sent as-is.
+  it.each([undefined, null, ''])(
+    '/bills (POST) creates two bills with bill number %p',
+    /** Checks that bills without a number are saved and never clash. */
+    async (billNumber) => {
+      for (let i = 0; i < 2; i++) {
+        const created = await post('/bills', {
+          ...createBillRequest(),
+          billNumber,
+        }).expect(201);
+        const bill = await request(app.getHttpServer())
+          .get(`/bills/${created.body.id}`)
+          .set(authHeaders())
+          .expect(200);
+        expect(bill.body.bill_number).toBeNull();
+      }
+    },
+  );
+
+  /** Checks that a bill number already used by another bill is rejected. */
+  it('/bills (POST) rejects a duplicate bill number', async () => {
+    const billNumber = faker.string.alphanumeric(10);
+    await post('/bills', { ...createBillRequest(), billNumber }).expect(201);
+
+    const response = await post('/bills', {
+      ...createBillRequest(),
+      billNumber,
+    }).expect(400);
+    expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
   });
 
   // JSON serialization omits undefined but sends an explicit null.
@@ -291,6 +323,61 @@ describe('Bills (e2e)', () => {
       .set('Authorization', AuthorizationHeader)
       .send(createBillRequest())
       .expect(200);
+  });
+
+  /** Checks that an empty bill number removes the saved one. */
+  it('/bills/:id (PUT) clears the bill number when it is sent empty', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/bills')
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .send(createBillRequest())
+      .expect(201);
+    const billId = response.body.id;
+
+    await request(app.getHttpServer())
+      .put(`/bills/${billId}`)
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .send({ ...createBillRequest(), billNumber: '' })
+      .expect(200);
+
+    const bill = await request(app.getHttpServer())
+      .get(`/bills/${billId}`)
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .expect(200);
+
+    expect(bill.body.bill_number).toBeNull();
+  });
+
+  /** Checks that leaving out the bill number preserves the saved one. */
+  it('/bills/:id (PUT) keeps the bill number when it is omitted', async () => {
+    const createRequest = createBillRequest();
+    const response = await request(app.getHttpServer())
+      .post('/bills')
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .send(createRequest)
+      .expect(201);
+    const billId = response.body.id;
+
+    const editRequest = omit(createBillRequest(), ['billNumber']);
+
+    await request(app.getHttpServer())
+      .put(`/bills/${billId}`)
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .send(editRequest)
+      .expect(200);
+
+    const bill = await request(app.getHttpServer())
+      .get(`/bills/${billId}`)
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .expect(200);
+
+    expect(bill.body.bill_number).toBe(createRequest.billNumber);
   });
 
   it('/bills/:id (DELETE)', async () => {

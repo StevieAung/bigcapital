@@ -14,3 +14,4 @@ allowBuilds:
   nx: set this to true or false
   protobufjs: set this to true or false
   react-intl-universal: set this to true or false
+  sharp: set this to true or false

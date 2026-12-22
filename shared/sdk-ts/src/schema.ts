@@ -704,6 +704,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/items/images/unlinked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List unlinked item pictures. */
+        get: operations["ItemsController_getUnlinkedItemImages"];
+        put?: never;
+        /** Upload pictures to the item image library. */
+        post: operations["ItemsController_uploadUnlinkedItemImages"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/items/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload item images. */
+        post: operations["ItemsController_uploadItemImages"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/items/{id}/images/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete the given item image. */
+        delete: operations["ItemsController_deleteItemImage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/items/validate-bulk-delete": {
         parameters: {
             query?: never;
@@ -834,6 +886,40 @@ export interface paths {
         get: operations["ItemsController_getItemReceiptTransactions"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/enterprise-license/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate a self-hosted Enterprise license for all organizations */
+        post: operations["EnterpriseLicenseController_validate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/enterprise-license/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove Enterprise access from this self-hosted server */
+        post: operations["EnterpriseLicenseController_revoke"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7217,6 +7303,59 @@ export interface components {
              */
             required: boolean;
         };
+        ItemActionResponseDto: {
+            /**
+             * @description The item id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The response message
+             * @example The item has been successfully created.
+             */
+            message: string;
+        };
+        ItemImageResponseDto: {
+            /**
+             * @description The item image id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The role of the image
+             * @example front
+             * @enum {string}
+             */
+            type: "front" | "rear" | "other";
+            /**
+             * @description The original file name
+             * @example front.jpg
+             */
+            originName?: string;
+            /**
+             * @description The image MIME type
+             * @example image/jpeg
+             */
+            mimeType?: string;
+            /**
+             * @description The image size in bytes
+             * @example 123456
+             */
+            size?: number;
+            /** @description The presigned URL of the original image */
+            imageUri?: string | null;
+            /** @description The presigned URL of the resized image */
+            thumbnailUri?: string | null;
+            /**
+             * Format: date-time
+             * @description The image creation date
+             */
+            createdAt?: string;
+        };
+        UploadItemImagesResponseDto: {
+            /** @description The item images */
+            images: components["schemas"]["ItemImageResponseDto"][];
+        };
         ItemErrorResponseDto: {
             /**
              * @description HTTP status code
@@ -7228,7 +7367,7 @@ export interface components {
              * @example ITEM_NAME_EXISTS
              * @enum {string}
              */
-            type: "ITEM_NAME_EXISTS" | "ITEM_CATEOGRY_NOT_FOUND" | "COST_ACCOUNT_NOT_COGS" | "COST_ACCOUNT_NOT_FOUMD" | "SELL_ACCOUNT_NOT_FOUND" | "SELL_ACCOUNT_NOT_INCOME" | "INVENTORY_ACCOUNT_NOT_FOUND" | "INVENTORY_ACCOUNT_NOT_INVENTORY" | "ITEMS_HAVE_ASSOCIATED_TRANSACTIONS" | "ITEM_HAS_ASSOCIATED_TRANSACTINS" | "ITEM_HAS_ASSOCIATED_INVENTORY_ADJUSTMENT" | "ITEM_CANNOT_CHANGE_INVENTORY_TYPE" | "TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS" | "INVENTORY_ACCOUNT_CANNOT_MODIFIED" | "PURCHASE_TAX_RATE_NOT_FOUND" | "SELL_TAX_RATE_NOT_FOUND" | "INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM" | "COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM" | "NOT_FOUND" | "ITEMS_NOT_FOUND";
+            type: "ITEM_NAME_EXISTS" | "ITEM_CATEOGRY_NOT_FOUND" | "COST_ACCOUNT_NOT_COGS" | "COST_ACCOUNT_NOT_FOUMD" | "SELL_ACCOUNT_NOT_FOUND" | "SELL_ACCOUNT_NOT_INCOME" | "INVENTORY_ACCOUNT_NOT_FOUND" | "INVENTORY_ACCOUNT_NOT_INVENTORY" | "ITEMS_HAVE_ASSOCIATED_TRANSACTIONS" | "ITEM_HAS_ASSOCIATED_TRANSACTINS" | "ITEM_HAS_ASSOCIATED_INVENTORY_ADJUSTMENT" | "ITEM_CANNOT_CHANGE_INVENTORY_TYPE" | "TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS" | "INVENTORY_ACCOUNT_CANNOT_MODIFIED" | "PURCHASE_TAX_RATE_NOT_FOUND" | "SELL_TAX_RATE_NOT_FOUND" | "INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM" | "COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM" | "NOT_FOUND" | "ITEMS_NOT_FOUND" | "ITEM_IMAGE_NOT_FOUND" | "ITEM_IMAGES_LIMIT_EXCEEDED" | "ITEM_IMAGE_INVALID_FORMAT" | "ITEM_IMAGE_INVALID_TYPE" | "ITEM_IMAGE_UPLOAD_FAILED";
             /**
              * @description Human-readable error message
              * @example The item name is already exist.
@@ -7715,6 +7854,10 @@ export interface components {
             purchaseTaxRate?: Record<string, never>;
             /** @description The warehouse quantities for the item */
             itemWarehouses?: unknown[];
+            /** @description The presigned URL of the resized primary item image */
+            pictureUri?: string | null;
+            /** @description The item images */
+            images?: components["schemas"]["ItemImageResponseDto"][];
             /**
              * Format: date-time
              * @description The date when the item was created
@@ -7727,6 +7870,15 @@ export interface components {
              * @example 2024-03-20T10:00:00Z
              */
             updatedAt: string;
+        };
+        ItemImageLinkDto: {
+            /** @description The unlinked item image ID */
+            id: number;
+            /**
+             * @description The image role
+             * @enum {string}
+             */
+            type: "front" | "rear" | "other";
         };
         EditItemDto: {
             /**
@@ -7841,6 +7993,12 @@ export interface components {
              *     ]
              */
             mediaIds?: number[];
+            /** @description Unlinked pictures to add when saving this item */
+            imageLinks?: components["schemas"]["ItemImageLinkDto"][];
+            /** @description Pictures to return from this item to the image library */
+            removedImageIds?: number[];
+            /** @description All image IDs after additions and removals, cover image first */
+            imageOrder?: number[];
         };
         BulkDeleteItemsDto: {
             /**
@@ -7971,6 +8129,20 @@ export interface components {
              *     ]
              */
             mediaIds?: number[];
+            /** @description Unlinked pictures to add when saving this item */
+            imageLinks?: components["schemas"]["ItemImageLinkDto"][];
+            /** @description Pictures to return from this item to the image library */
+            removedImageIds?: number[];
+            /** @description All image IDs after additions and removals, cover image first */
+            imageOrder?: number[];
+        };
+        ValidateEnterpriseLicenseDto: {
+            /** @description Self-hosted Enterprise license key */
+            licenseKey: string;
+        };
+        ValidateEnterpriseLicenseResponseDto: {
+            /** @description Whether the supplied key was accepted for this operation */
+            valid: boolean;
         };
         ItemLinkDto: {
             /**
@@ -9837,13 +10009,11 @@ export interface components {
              * @example active
              * @enum {string}
              */
-            status: "active" | "inactive" | "on_trial" | "canceled" | "past_due";
+            status: "active" | "inactive" | "canceled" | "past_due";
             /** @example true */
             active: boolean;
             /** @example false */
             inactive: boolean;
-            /** @example false */
-            onTrial: boolean;
             /** @example false */
             canceled: boolean;
             /** @example false */
@@ -9878,11 +10048,6 @@ export interface components {
              * @example null
              */
             canceledAt?: string | null;
-            /**
-             * Format: date-time
-             * @example 2024-01-07T00:00:00.000Z
-             */
-            trialEndsAt?: string | null;
             /** @example Active */
             statusFormatted: string;
             /** @example null */
@@ -9891,10 +10056,6 @@ export interface components {
             endsAtFormatted?: string | null;
             /** @example Jan 1, 2024 */
             startsAtFormatted?: string | null;
-            /** @example null */
-            trialStartsAtFormatted?: string | null;
-            /** @example Jan 7, 2024 */
-            trialEndsAtFormatted?: string | null;
             /** @example Standard */
             planName: string;
             /** @example standard */
@@ -9910,8 +10071,21 @@ export interface components {
             /** @example month */
             planPeriod: string;
         };
+        FreeTransactionsDto: {
+            /**
+             * @description Distinct free transactions used.
+             * @example 12
+             */
+            used: number;
+            /**
+             * @description Maximum number of free transactions an organization can keep at a time.
+             * @example 15
+             */
+            limit: number;
+        };
         SubscriptionsListResponseDto: {
             subscriptions: components["schemas"]["SubscriptionResponseDto"][];
+            freeTransactions?: components["schemas"]["FreeTransactionsDto"];
         };
         SubscriptionPlanFeatureResponseDto: {
             /** @example Unlimited Sale Invoices */
@@ -19877,6 +20051,11 @@ export interface components {
              */
             isAccessible: boolean;
             /**
+             * @description Whether the server requires an Enterprise license to configure this feature
+             * @example false
+             */
+            isLocked: boolean;
+            /**
              * @description The default accessibility of the feature
              * @example false
              */
@@ -19903,12 +20082,14 @@ export interface components {
              *       {
              *         "name": "warehouses",
              *         "isAccessible": true,
-             *         "defaultAccessible": false
+             *         "defaultAccessible": false,
+             *         "isLocked": false
              *       },
              *       {
-             *         "name": "branches",
+             *         "name": "budgeting",
              *         "isAccessible": false,
-             *         "defaultAccessible": false
+             *         "defaultAccessible": false,
+             *         "isLocked": true
              *       }
              *     ]
              */
@@ -19918,6 +20099,11 @@ export interface components {
              * @example true
              */
             isBigcapitalCloud: boolean;
+            /**
+             * @description Whether this server has an active self-hosted Enterprise license
+             * @example false
+             */
+            enterpriseLicenseActive: boolean;
         };
         DashboardBalanceSummaryResponseDto: {
             /** @description Total outstanding balance in base currency */
@@ -23208,11 +23394,13 @@ export interface operations {
         };
         responses: {
             /** @description The item has been successfully created. */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ItemActionResponseDto"];
+                };
             };
             /** @description Validation error. Possible error types: ITEM_NAME_EXISTS, ITEM_CATEOGRY_NOT_FOUND, COST_ACCOUNT_NOT_COGS, SELL_ACCOUNT_NOT_INCOME, INVENTORY_ACCOUNT_NOT_INVENTORY, INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM, COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM, etc. */
             400: {
@@ -23286,7 +23474,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ItemActionResponseDto"];
+                };
             };
             /** @description Validation error. Possible error types: ITEM_NAME_EXISTS, INVENTORY_ACCOUNT_CANNOT_MODIFIED, TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS, etc. */
             400: {
@@ -23341,6 +23531,121 @@ export interface operations {
             };
             /** @description The item not found. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ItemsController_getUnlinkedItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_uploadUnlinkedItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_uploadItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                    /** @enum {string} */
+                    type: "front" | "rear" | "other";
+                };
+            };
+        };
+        responses: {
+            /** @description The item images have been uploaded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_deleteItemImage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                imageId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The item image has been successfully deleted. */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23603,6 +23908,76 @@ export interface operations {
             };
             /** @description The item not found. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EnterpriseLicenseController_validate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidateEnterpriseLicenseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidateEnterpriseLicenseResponseDto"];
+                };
+            };
+            /** @description Another license is active or was saved during activation. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EnterpriseLicenseController_revoke: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidateEnterpriseLicenseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidateEnterpriseLicenseResponseDto"];
+                };
+            };
+            /** @description The server license changed during revocation. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -38872,7 +39247,12 @@ export interface operations {
                 includeInactive: string;
                 currentOrganizationId: string;
             };
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -38892,7 +39272,12 @@ export interface operations {
     WorkspacesController_createWorkspace: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -38916,7 +39301,12 @@ export interface operations {
     WorkspacesController_deleteWorkspace: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path: {
                 organizationId: string;
             };
@@ -38941,7 +39331,12 @@ export interface operations {
     WorkspacesController_inactivateWorkspace: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path: {
                 organizationId: string;
             };
@@ -38961,7 +39356,12 @@ export interface operations {
     WorkspacesController_activateWorkspace: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path: {
                 organizationId: string;
             };
@@ -38981,7 +39381,12 @@ export interface operations {
     WorkspacesController_buildJobStatus: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path: {
                 buildJobId: string;
             };
@@ -39003,7 +39408,12 @@ export interface operations {
     WorkspacesController_setDefaultWorkspace: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
             path?: never;
             cookie?: never;
         };

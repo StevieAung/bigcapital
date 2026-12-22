@@ -24,9 +24,18 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     },
   },
   {
-    text: <T id={'billing'} />,
+    text: <T id="billing" />,
     href: '/preferences/billing',
     cloudOnly: true,
+  },
+  {
+    text: <T id="enterprise.title" />,
+    href: '/preferences/enterprise',
+    selfHostedOnly: true,
+    permission: {
+      subject: AbilitySubject.Preferences,
+      ability: PreferencesAbility.Mutate,
+    },
   },
   {
     text: <T id={'users'} />,

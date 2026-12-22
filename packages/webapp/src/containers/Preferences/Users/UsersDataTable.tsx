@@ -10,6 +10,7 @@ import { DataTable, TableSkeletonRows, AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useResendInvitation } from '@/hooks/query';
+import { getDisposableEmailError } from '@/utils/account-email-errors';
 
 // See components.tsx — UserRow widens the SDK User with legacy property names.
 type UserRow = {
@@ -72,6 +73,7 @@ function UsersDataTableInner({
     },
     [openAlert],
   );
+  /** Resends a pending invitation and explains why a resend was rejected. */
   const handleResendInvitation = useCallback(
     (user: UserRow) => {
       resendInviation(user.id)
@@ -83,7 +85,15 @@ function UsersDataTableInner({
         })
         .catch((err: ResendInvitationError) => {
           const errors = err?.data?.errors ?? [];
-          if (errors.find((e) => e.type === 'USER_RECENTLY_INVITED')) {
+          const emailError = getDisposableEmailError(errors);
+          if (emailError) {
+            AppToaster.show({ message: emailError, intent: Intent.DANGER });
+          } else if (errors.some((e) => e.type === 'INVITE_EMAIL_INVALID')) {
+            AppToaster.show({
+              message: intl.get('create_workspace.invite.invalid_email'),
+              intent: Intent.DANGER,
+            });
+          } else if (errors.find((e) => e.type === 'USER_RECENTLY_INVITED')) {
             AppToaster.show({
               message: intl.get('preferences.invitation_recently_sent'),
               intent: Intent.WARNING,

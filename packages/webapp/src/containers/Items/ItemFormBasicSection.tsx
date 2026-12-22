@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import { getItemUnitOptions } from './constants';
 import { useItemFormContext } from './ItemFormProvider';
 import { ItemFormSectionTitle } from './ItemFormSectionTitle';
+import { ItemImagesSection } from './ItemImagesSection';
 import {
   FCheckbox,
   FieldRequiredHint,
@@ -16,9 +17,10 @@ import {
   Box,
 } from '@/components';
 
-/** Renders item form basic section using the active interface language. */
+/** Render the optional thumbnail row and basic item details inside the card. */
 export function ItemFormBasicSection() {
-  const { isNewMode, item, itemsCategories } = useItemFormContext();
+  const { isNewMode, item, itemsCategories, itemImagesEnabled } =
+    useItemFormContext();
   const nameFieldRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -52,6 +54,7 @@ export function ItemFormBasicSection() {
 
   return (
     <Box data-section-id="primary">
+      {itemImagesEnabled && <ItemImagesSection />}
       <ItemFormSectionTitle>
         {intl.get('common.basic_details')}
       </ItemFormSectionTitle>
