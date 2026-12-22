@@ -103,8 +103,15 @@
 
 .#{$ns}-button-group {
   // Keep compact choice controls unframed with clean spacing between buttons.
+  border: none;
+  box-shadow: none;
+
   &:not(.#{$ns}-vertical) {
     gap: 4px;
+
+    .#{$ns}-button {
+      margin-right: 0 !important;
+    }
   }
 
   .#{$ns}-button {

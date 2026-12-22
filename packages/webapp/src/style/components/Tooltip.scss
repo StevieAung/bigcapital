@@ -1,4 +1,4 @@
-
+@import '@/style/_common';
 
 .pt-tooltip {
   .pt-popover-content {
@@ -8,10 +8,11 @@
 
 .#{$ns}-tooltip {
   box-shadow: none;
+  border-radius: var(--radius-sm);
 
-  &.#{$ns}-popover .#{$ns}-popover-content,
-  .#{$ns}-dark & .#{$ns}-popover-content {
-    background-color: var(--color-popover-background);
-    color: var(--color-text-primary);
+  .#{$ns}-popover-content {
+    background-color: #111111;
+    color: #ffffff;
+    border-radius: var(--radius-sm);
   }
 }

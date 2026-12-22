@@ -233,10 +233,26 @@ html[lang^='ar'] {
   .#{$ns}-popover-arrow {
     display: none;
   }
+
+  // Date-picker popovers rely on tonal surface contrast instead of a bordered/shadowed shell.
+  &:has(.#{$ns}-datepicker),
+  &:has(.#{$ns}-datepicker3) {
+    box-shadow: none;
+    border: none;
+
+    .#{$ns}-popover-content {
+      background-color: #f7f7f2;
+
+      .#{$ns}-dark & {
+        background-color: #1c1c1c;
+      }
+    }
+  }
 }
 
-.#{$ns}-datepicker {
-  background-color: var(--color-popover-background);
+.#{$ns}-datepicker,
+.#{$ns}-datepicker3 {
+  background-color: transparent;
   border-radius: var(--radius-sm);
 
   .DayPicker-Day--selected {
@@ -250,6 +266,15 @@ html[lang^='ar'] {
   border-radius: var(--radius-full);
   font-weight: 500;
   letter-spacing: 0.01em;
+
+  &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
+    background-color: #111111;
+    color: #ffffff;
+
+    .#{$ns}-dark & {
+      border: 1px solid var(--color-line-soft);
+    }
+  }
 
   &.#{$ns}-intent-primary {
     background-color: var(--color-lime);
