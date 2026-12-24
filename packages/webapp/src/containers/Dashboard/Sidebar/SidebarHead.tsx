@@ -15,6 +15,7 @@ import { useHistory } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { Icon, IconProps, FormattedMessage as T } from '@/components';
 import { UpgradeToGoMenuItem } from '@/components/Dashboard/UpgradeToGoMenuItem';
+import { BrandLogo } from '@/components/Icons/BrandLogo';
 import { AbilitySubject, PreferencesAbility } from '@/constants/abilityOption';
 import { NS } from '@/constants/classes';
 import { DRAWERS } from '@/constants/drawers';
@@ -388,12 +389,7 @@ function SidebarHeadJSX({
       </div>
 
       <div className="sidebar__head-logo">
-        <Icon
-          icon={'mini-bigcapital'}
-          width={28}
-          height={28}
-          className="bigcapital--alt"
-        />
+        <BrandLogo variant="mark" size={28} />
       </div>
     </div>
   );

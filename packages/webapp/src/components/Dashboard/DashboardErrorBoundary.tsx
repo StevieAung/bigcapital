@@ -1,6 +1,8 @@
 import React from 'react';
-import { FormattedMessage as T, Icon } from '@/components';
+import { FormattedMessage as T } from '@/components';
+import { BrandLogo } from '@/components/Icons/BrandLogo';
 
+/** Renders the dashboard fallback error boundary screen. */
 export default function DashboardErrorBoundary() {
   return (
     <div className="dashboard__error-boundary">
@@ -10,7 +12,7 @@ export default function DashboardErrorBoundary() {
       <p>
         <T id={'if_the_problem_stuck_please_contact_us_as_soon_as_possible'} />
       </p>
-      <Icon icon="bigcapital" height={30} width={160} />
+      <BrandLogo variant="full" size={30} />
     </div>
   );
 }
