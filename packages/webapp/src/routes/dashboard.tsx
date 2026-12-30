@@ -501,6 +501,42 @@ const buildDashboardRoutes = () => [
     sidebarExpand: false,
   },
   {
+    path: '/financial-reports/cash-bank-book',
+    component: lazy(() =>
+      import('@/containers/FinancialStatements/CashBankBook/CashBankBook').then(
+        (m) => ({ default: m.CashBankBook }),
+      ),
+    ),
+    breadcrumb: intl.get('report.cash_bank_book.title'),
+    pageTitle: intl.get('report.cash_bank_book.title'),
+    backLink: true,
+    sidebarExpand: false,
+  },
+  {
+    path: '/financial-reports/sales-report',
+    component: lazy(() =>
+      import('@/containers/FinancialStatements/SalesReport/SalesReport').then(
+        (m) => ({ default: m.SalesReport }),
+      ),
+    ),
+    breadcrumb: intl.get('report.sales_report.title'),
+    pageTitle: intl.get('report.sales_report.title'),
+    backLink: true,
+    sidebarExpand: false,
+  },
+  {
+    path: '/financial-reports/purchase-report',
+    component: lazy(() =>
+      import(
+        '@/containers/FinancialStatements/PurchaseReport/PurchaseReport'
+      ).then((m) => ({ default: m.PurchaseReport })),
+    ),
+    breadcrumb: intl.get('report.purchase_report.title'),
+    pageTitle: intl.get('report.purchase_report.title'),
+    backLink: true,
+    sidebarExpand: false,
+  },
+  {
     path: `/financial-reports/sales-by-items`,
     component: lazy(() =>
       import('@/containers/FinancialStatements/SalesByItems/SalesByItems').then(

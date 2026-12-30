@@ -14,6 +14,9 @@ export const CUSTOMERS_BALANCE_SUMMARY = 'CUSTOMERS_BALANCE_SUMMARY';
 export const SALES_BY_ITEMS = 'SALES_BY_ITEMS';
 export const PURCHASES_BY_ITEMS = 'PURCHASES_BY_ITEMS';
 export const EXPENSE_DETAILS = 'EXPENSE_DETAILS';
+export const CASH_BANK_BOOK = 'CASH_BANK_BOOK';
+export const SALES_REPORT = 'SALES_REPORT';
+export const PURCHASE_REPORT = 'PURCHASE_REPORT';
 export const INVENTORY_VALUATION = 'INVENTORY_VALUATION';
 export const INVENTORY_SUMMARY = 'INVENTORY_SUMMARY';
 export const CASH_FLOW_STATEMENT = 'CASH_FLOW_STATEMENT';
@@ -58,6 +61,12 @@ export const financialReportsKeys = {
     [FINANCIAL_REPORT, PURCHASES_BY_ITEMS, query] as const,
   expenseDetails: (query?: Record<string, unknown>) =>
     [FINANCIAL_REPORT, EXPENSE_DETAILS, query] as const,
+  cashBankBook: (query?: Record<string, unknown>) =>
+    [FINANCIAL_REPORT, CASH_BANK_BOOK, query] as const,
+  salesReport: (query?: Record<string, unknown>) =>
+    [FINANCIAL_REPORT, SALES_REPORT, query] as const,
+  purchaseReport: (query?: Record<string, unknown>) =>
+    [FINANCIAL_REPORT, PURCHASE_REPORT, query] as const,
   inventoryValuation: (query?: Record<string, unknown>) =>
     [FINANCIAL_REPORT, INVENTORY_VALUATION, query] as const,
   inventorySummary: (query?: Record<string, unknown>) =>
@@ -94,6 +103,9 @@ export const FinancialReportsQueryKeys = {
   SALES_BY_ITEMS,
   PURCHASES_BY_ITEMS,
   EXPENSE_DETAILS,
+  CASH_BANK_BOOK,
+  SALES_REPORT,
+  PURCHASE_REPORT,
   INVENTORY_VALUATION,
   INVENTORY_SUMMARY,
   CASH_FLOW_STATEMENT,

@@ -49,6 +49,13 @@ export const financialReportMenus: FinancialSection[] = [
         ability: ReportsAction.READ_CASHFLOW,
       },
       {
+        title: <T id="report.cash_bank_book.title" />,
+        desc: <T id="report.cash_bank_book.description" />,
+        link: '/financial-reports/cash-bank-book',
+        subject: AbilitySubject.Report,
+        ability: ReportsAction.READ_GENERAL_LEDGET,
+      },
+      {
         title: <T id={'journal_report'} />,
         desc: <T id={'the_debit_and_credit_entries_of_system_transactions'} />,
         link: '/financial-reports/journal-sheet',
@@ -112,6 +119,20 @@ export const financialReportMenus: FinancialSection[] = [
   {
     sectionTitle: <T id={'sales_purchases_reports'} />,
     reports: [
+      {
+        title: <T id="report.sales_report.title" />,
+        desc: <T id="report.sales_report.description" />,
+        link: '/financial-reports/sales-report',
+        subject: AbilitySubject.Report,
+        ability: ReportsAction.READ_SALES_BY_ITEMS,
+      },
+      {
+        title: <T id="report.purchase_report.title" />,
+        desc: <T id="report.purchase_report.description" />,
+        link: '/financial-reports/purchase-report',
+        subject: AbilitySubject.Report,
+        ability: ReportsAction.READ_PURCHASES_BY_ITEMS,
+      },
       {
         title: <T id={'purchases_by_items'} />,
         desc: (

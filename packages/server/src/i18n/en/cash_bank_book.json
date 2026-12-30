@@ -1,0 +1,20 @@
+{
+  "sheet_name": "Cash & Bank Book",
+  "filename": "cash-bank-book",
+  "invalid_range": "Start date must be on or before end date.",
+  "date_range": "From {fromDate} to {toDate}",
+  "from_date": "From {fromDate}",
+  "to_date": "Up to {toDate}",
+  "all_dates": "All dates",
+  "date": "Date",
+  "transactionType": "Transaction Type",
+  "transactionNumber": "Transaction #",
+  "referenceNumber": "Reference #",
+  "contact": "Contact / Note",
+  "receipt": "Receipt (In)",
+  "payment": "Payment (Out)",
+  "balance": "Balance",
+  "opening_balance": "Opening Balance",
+  "closing_balance": "Closing Balance",
+  "total": "Grand Total"
+}

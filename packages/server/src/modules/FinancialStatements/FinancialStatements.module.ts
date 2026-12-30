@@ -17,6 +17,9 @@ import { SalesTaxLiabilityModule } from './modules/SalesTaxLiabilitySummary/Sale
 import { JournalSheetModule } from './modules/JournalSheet/JournalSheet.module';
 import { ProfitLossSheetModule } from './modules/ProfitLossSheet/ProfitLossSheet.module';
 import { CashflowStatementModule } from './modules/CashFlowStatement/CashflowStatement.module';
+import { CashBankBookModule } from './modules/CashBankBook/CashBankBook.module';
+import { SalesReportModule } from './modules/SalesReport/SalesReport.module';
+import { PurchaseReportModule } from './modules/PurchaseReport/PurchaseReport.module';
 import { VendorBalanceSummaryModule } from './modules/VendorBalanceSummary/VendorBalanceSummary.module';
 import { BalanceSheetModule } from './modules/BalanceSheet/BalanceSheet.module';
 import { ReconciliationStatusModule } from './modules/ReconciliationStatus/ReconciliationStatus.module';
@@ -44,6 +47,9 @@ import { ReconciliationStatusModule } from './modules/ReconciliationStatus/Recon
     JournalSheetModule,
     ProfitLossSheetModule,
     CashflowStatementModule,
+    CashBankBookModule,
+    SalesReportModule,
+    PurchaseReportModule,
   ],
 })
 export class FinancialStatementsModule {}
